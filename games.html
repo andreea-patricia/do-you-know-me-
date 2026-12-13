@@ -45,7 +45,7 @@
       <h2 id="rareTitle" class="game__title">The rarest answer</h2>
 
       <div class="rare__intro" id="rareIntro">
-        <p>I ask a question. You type an answer. <strong>The rarer your answer, the more points you get</strong>: a very common answer scores almost nothing, an obscure one scores close to 100, and a wrong one scores 0. Six rounds, so 600 is the best you can do.</p>
+        <p>I ask a question. You type an answer. <strong>The rarer your answer, the more points you get</strong>: a very common answer scores almost nothing, an obscure one scores close to 100, and an answer that isn't on my list gets "try a different one". You have three tries, then it scores 0. Six rounds, so 600 is the best you can do.</p>
         <p class="rare__fine">The points are my own guesses at how rare each answer is. I made the lists myself, so if something right scores 0, that's the list's fault.</p>
         <button class="btn btn--primary" id="rareStart" type="button">Start</button>
       </div>
@@ -58,6 +58,7 @@
           <input id="rareInput" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type an answer">
           <button class="btn btn--primary" id="rareGo" type="submit">Answer</button>
         </form>
+        <p class="rare__try" id="rareTry" role="status"></p>
         <p class="rare__skip"><button class="linkbtn" id="rareSkip" type="button">Skip this one (0 points)</button></p>
 
         <div class="rare__result" id="rareResult" hidden aria-live="polite">

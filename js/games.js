@@ -61,6 +61,7 @@
     return score === 0 ? "" : score <= 10 ? "Very common." : score <= 30 ? "Common." : score <= 60 ? "Fairly rare." : score <= 85 ? "Rare!" : "Very rare! Brilliant.";
   }
 
+  var misses = 0, MAXMISS = 3;
   var form = $("rareForm"), input = $("rareInput"), goBtn = $("rareGo"), skipBtn = $("rareSkip");
   function startRare() {
     order = shuffled(QS.length).slice(0, ROUNDS); round = 0; total = 0;
@@ -68,7 +69,7 @@
     ask();
   }
   function ask() {
-    cur = QS[order[round]]; answered = false;
+    cur = QS[order[round]]; answered = false; misses = 0; $("rareTry").textContent = "";
     $("rareCat").textContent = cur.cat;
     $("rareRound").textContent = "Question " + (round + 1) + " of " + ROUNDS;
     $("rareTotal").textContent = total + " points";
@@ -83,14 +84,14 @@
     $("rareTotal").textContent = total + " points";
     var says = $("rareSays");
     if (ans) says.innerHTML = "<strong></strong> " + words(pts) + " You get " + pts + " point" + (pts === 1 ? "" : "s") + ".";
-    else if (said) says.innerHTML = "<strong></strong> isn't on my list, so that's 0. It might still be right: my lists aren't complete.";
+    else if (said) says.innerHTML = "<strong></strong> wasn't on my list after three tries, so that's 0. It might still be right: my lists aren't complete.";
     else says.textContent = "Skipped. 0 points.";
     var strong = says.querySelector("strong"); if (strong) strong.textContent = '"' + said.trim() + '"';
     $("rareNum").textContent = pts;
     var rarer = cur.a.filter(function (a) { return a !== ans; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
     $("rareMore").innerHTML = "Rarer answers you could have given: " + rarer.map(function (a) { return "<b>" + pretty(a.names[0]) + "</b> (" + a.score + ")"; }).join(", ") + ".";
     $("rareNext").textContent = round === ROUNDS - 1 ? "See my score" : "Next question";
-    $("rareResult").hidden = false;
+    $("rareTry").textContent = ""; $("rareResult").hidden = false;
     requestAnimationFrame(function () { requestAnimationFrame(function () { $("rareBar").style.width = pts + "%"; }); });
     $("rareNext").focus({ preventScroll: true });
   }
@@ -109,7 +110,13 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault(); if (answered) return;
     var v = input.value; if (!norm(v)) { input.focus(); return; }
-    reveal(match(cur, v), v);
+    var hit = match(cur, v);
+    if (hit) { $("rareTry").textContent = ""; reveal(hit, v); return; }
+    misses++;
+    if (misses >= MAXMISS) { $("rareTry").textContent = ""; reveal(null, v); return; }
+    var left = MAXMISS - misses;
+    $("rareTry").textContent = 'I don\'t have "' + v.trim() + '" on my list. Try a different answer (' + left + (left === 1 ? " try" : " tries") + " left), or skip.";
+    input.focus(); input.select();
   });
   skipBtn.addEventListener("click", function () { if (!answered) reveal(null, ""); });
   $("rareNext").addEventListener("click", function () { round++; if (round >= ROUNDS) finish(); else ask(); });
