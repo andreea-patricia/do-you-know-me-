@@ -267,8 +267,8 @@ body:not(.is-entry) .planet { animation: pop 0.9s var(--ease) both; animation-de
 body.panel-open { overflow: hidden; }
 
 @media (max-width: 560px) {
-  .top__mark { font-size: 1.35rem; }
-  .chip { padding-inline: 0.75rem; }
+  .top__mark { font-size: min(1.2rem, 4vw); }
+  .chip { padding-inline: 0.55rem; }
   .panel__card { padding: var(--space-3) var(--space-3) var(--space-3); }
   .panel__orb { width: 3.4rem; height: 3.4rem; }
 }

@@ -1,0 +1,97 @@
+/* ---------- Games page ---------- */
+body {
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 0%,
+      rgb(90 47 92 / 0.3) 0%, rgb(90 47 92 / 0.2) 25%, rgb(90 47 92 / 0.08) 55%, rgb(90 47 92 / 0) 80%),
+    var(--ink);
+  min-height: 100svh;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gnav { display: flex; flex-wrap: wrap; gap: var(--space-1); align-items: center; justify-content: space-between; padding: var(--space-2) clamp(1rem, 4vw, 3rem); }
+.gnav__mark { color: var(--bone); text-decoration: none; font-size: 1.6rem; white-space: nowrap; }
+.gnav__links { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+
+.games { width: min(100% - 2rem, 46rem); margin: var(--space-3) auto var(--space-5); }
+.games__head { text-align: center; margin-bottom: var(--space-3); }
+.games__label { color: #b78ab9; margin: 0 0 0.2rem; font-size: 1.5rem; }
+.games h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); margin-bottom: var(--space-1); }
+.games__head p:last-child { color: var(--ash); margin: 0; }
+
+.picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin-bottom: var(--space-3); }
+.picker__btn {
+  display: grid; gap: 0.1rem; justify-items: start; text-align: left;
+  padding: 0.8rem 1rem; border-radius: 0.9rem;
+  background: var(--soot); color: var(--bone);
+  border: 1px solid rgb(239 232 229 / 0.15); cursor: pointer; font-family: var(--serif);
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.picker__btn .hand { color: var(--ember); font-size: 1.3rem; line-height: 1; }
+.picker__btn b { font-size: 1.05rem; line-height: 1.2; }
+.picker__btn i { font-style: normal; color: var(--ash); font-size: 0.95rem; line-height: 1.25; }
+.picker__btn:hover { border-color: var(--bone); transform: translateY(-2px); }
+.picker__btn[aria-pressed="true"] { background: linear-gradient(160deg, #3b1f3d, #2a1a2e); border-color: #b78ab9; }
+@media (max-width: 600px) { .picker { grid-template-columns: 1fr; } .picker__btn { grid-template-columns: auto 1fr; column-gap: 0.7rem; align-items: center; } .picker__btn i { grid-column: 2; } .picker__btn .hand { grid-row: span 2; } }
+
+.game { padding: var(--space-3); border-radius: 1.2rem; background: linear-gradient(170deg, rgb(37 26 29 / 0.92), rgb(27 19 21 / 0.92)); box-shadow: 0 24px 44px -22px rgb(40 18 44 / 0.9), inset 0 0 0 1px rgb(239 232 229 / 0.07); }
+.game[hidden], .rare__play[hidden], .rare__end[hidden], .rare__result[hidden], .rare__intro[hidden] { display: none; }
+.game__title { font-size: 1.9rem; margin-bottom: var(--space-1); }
+.game__how { color: var(--ash); }
+.linkbtn { background: none; border: 0; padding: 0.4rem 0.2rem; color: var(--ash); font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.linkbtn:hover { color: var(--bone); }
+
+/* the rarest answer */
+.rare__fine { color: var(--ash); font-size: 0.95rem; }
+.rare__meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; align-items: baseline; margin: 0 0 var(--space-1); color: var(--ash); }
+.rare__meta .hand { color: var(--ember); font-size: 1.4rem; }
+.rare__meta #rareTotal { margin-left: auto; color: var(--bone); }
+.rare__q { font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.25; margin: 0 0 var(--space-2); }
+.rare__form { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.rare__form input {
+  flex: 1 1 14rem; min-width: 0; min-height: 3rem; padding: 0.6rem 1rem;
+  border-radius: 999px; border: 1px solid rgb(239 232 229 / 0.4); background: #120d0e; color: var(--bone);
+  font: inherit; font-size: 1.1rem;
+}
+.rare__form input::placeholder { color: var(--ash); }
+.rare__form input:disabled, .rare__form button:disabled { opacity: 0.5; }
+.rare__skip { margin: 0.3rem 0 0; }
+.rare__result { margin-top: var(--space-2); padding: var(--space-2); border-radius: 0.9rem; background: rgb(90 47 92 / 0.22); animation: rise 0.5s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rare__says { font-size: 1.25rem; margin: 0 0 var(--space-1); }
+.rare__says strong { color: var(--bone); }
+.rare__score { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); }
+.rare__num { font-family: var(--hand); font-size: 2.6rem; line-height: 1; min-width: 4.5rem; color: var(--bone); -webkit-text-stroke: 0.04em currentColor; }
+.rare__bar { flex: 1; height: 0.8rem; border-radius: 999px; background: #120d0e; overflow: hidden; box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.6); }
+.rare__bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #7b1e2b, #c9566f); transition: width 0.9s var(--ease); }
+.rare__more { color: var(--ash); margin: 0 0 var(--space-2); }
+.rare__more b { color: var(--bone); font-weight: 400; }
+.rare__end { text-align: center; }
+.rare__big { font-size: 3rem; line-height: 1.1; color: var(--bone); margin: 0 0 var(--space-1); }
+
+/* plushie pairs */
+.pairs__stats { display: flex; gap: var(--space-2); margin: 0 0 var(--space-2); color: var(--bone); }
+.pairs__best { color: var(--ash); }
+.pairs { max-width: 28rem; margin-inline: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: var(--space-2); }
+.card { position: relative; aspect-ratio: 0.8; padding: 0; border: 0; background: none; cursor: pointer; perspective: 700px; }
+.card__in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.55s var(--ease); }
+.card.is-up .card__in, .card.is-matched .card__in { transform: rotateY(180deg); }
+.card__f { position: absolute; inset: 0; border-radius: 0.7rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; overflow: hidden; }
+.card__back {
+  background:
+    radial-gradient(circle at 50% 50%, rgb(239 232 229 / 0.18) 0 2px, transparent 3px) 0 0 / 14px 14px,
+    linear-gradient(160deg, #8a2535, #5a1420);
+  box-shadow: inset 0 0 0 3px rgb(239 232 229 / 0.22), 0 6px 10px rgb(40 12 14 / 0.5);
+}
+.card__back svg { width: 38%; height: auto; color: var(--bone); opacity: 0.85; }
+.card__front { transform: rotateY(180deg); background: #e8dfdb; box-shadow: 0 6px 10px rgb(40 12 14 / 0.5); }
+.card__front img { width: 86%; height: 86%; object-fit: contain; }
+.card__front img.is-art { width: 100%; height: 100%; object-fit: cover; }
+.card.is-matched .card__front { box-shadow: 0 0 0 3px #b78ab9, 0 6px 10px rgb(40 12 14 / 0.5); }
+.card:focus-visible { outline-offset: 4px; }
+.pairs__done { min-height: 2rem; margin: 0 0 var(--space-1); color: var(--bone); font-size: 1.7rem; }
+@media (prefers-reduced-motion: reduce) { .card__in { transition: none; } }
+
+/* star catcher */
+.stars__stats { display: flex; flex-wrap: wrap; gap: 0.2rem var(--space-3); margin: 0 0 var(--space-1); }
+.stars__wrap { width: 100%; max-width: 30rem; margin: 0 auto var(--space-2); }
+.stars__wrap canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 0.9rem; background: #0e0a10; box-shadow: inset 0 0 0 1px rgb(239 232 229 / 0.12); touch-action: none; cursor: none; }
+.stars__msg { min-height: 2rem; margin: var(--space-1) 0 0; font-size: 1.6rem; color: var(--bone); }

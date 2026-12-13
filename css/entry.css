@@ -113,6 +113,8 @@ body:not(.is-entry) .entry { opacity: 0; visibility: hidden; pointer-events: non
 @media (max-width: 560px) {
   .top { padding-inline: 0.75rem; }
   .top__tools { gap: 0.35rem; }
-  .chip { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; padding-inline: 0.7rem; }
-  #soundLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .top { gap: var(--space-1); }
+  .top__tools { gap: 0.3rem; }
+  .chip { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; padding-inline: 0.55rem; }
+  .chip__t, #soundLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Andreea-Patricia · Games</title>
+  <meta name="description" content="Three small games: name the rarest answer, match the plushies, and catch the stars.">
+  <meta name="theme-color" content="#120d0e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Andreea-Patricia · Games">
+  <meta property="og:description" content="Name the rarest answer. The rarer, the better.">
+  <meta property="og:image" content="https://andreea-patricia.github.io/do-you-know-me-/assets/og/preview.png">
+  <meta property="og:image:alt" content="Ink drawing of a cat next to the words Andreea-Patricia">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+  <a class="skip" href="#games">Skip to the games</a>
+  <header class="gnav">
+    <a class="gnav__mark hand" href="./" aria-label="Andreea-Patricia, home">Andreea-Patricia</a>
+    <nav class="gnav__links" aria-label="Page">
+      <a class="btn btn--quiet" href="./">Back to the mind</a>
+      <a class="btn btn--quiet" href="cv.html">CV</a>
+    </nav>
+  </header>
+
+  <main class="games" id="games">
+    <div class="games__head">
+      <p class="hand games__label">the play room</p>
+      <h1>Games</h1>
+      <p>Three little ones. They all live in this browser tab, nothing is sent anywhere.</p>
+    </div>
+
+    <div class="picker" role="group" aria-label="Choose a game">
+      <button class="picker__btn" type="button" data-game="rare" aria-pressed="true"><span class="hand">1</span><b>The rarest answer</b><i>The rarer, the better</i></button>
+      <button class="picker__btn" type="button" data-game="pairs" aria-pressed="false"><span class="hand">2</span><b>Plushie pairs</b><i>Match them all</i></button>
+      <button class="picker__btn" type="button" data-game="stars" aria-pressed="false"><span class="hand">3</span><b>Star catcher</b><i>Thirty seconds</i></button>
+    </div>
+
+    <!-- 1. The rarest answer -->
+    <section class="game" id="game-rare" aria-labelledby="rareTitle">
+      <h2 id="rareTitle" class="game__title">The rarest answer</h2>
+
+      <div class="rare__intro" id="rareIntro">
+        <p>I ask a question. You type an answer. <strong>The rarer your answer, the more points you get</strong>: a very common answer scores almost nothing, an obscure one scores close to 100, and a wrong one scores 0. Six rounds, so 600 is the best you can do.</p>
+        <p class="rare__fine">The points are my own guesses at how rare each answer is. I made the lists myself, so if something right scores 0, that's the list's fault.</p>
+        <button class="btn btn--primary" id="rareStart" type="button">Start</button>
+      </div>
+
+      <div class="rare__play" id="rarePlay" hidden>
+        <p class="rare__meta"><span class="hand" id="rareCat"></span><span id="rareRound"></span><span id="rareTotal"></span></p>
+        <h3 class="rare__q" id="rareQ"></h3>
+        <form class="rare__form" id="rareForm" autocomplete="off">
+          <label class="sr" for="rareInput">Your answer</label>
+          <input id="rareInput" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type an answer">
+          <button class="btn btn--primary" id="rareGo" type="submit">Answer</button>
+        </form>
+        <p class="rare__skip"><button class="linkbtn" id="rareSkip" type="button">Skip this one (0 points)</button></p>
+
+        <div class="rare__result" id="rareResult" hidden aria-live="polite">
+          <p class="rare__says" id="rareSays"></p>
+          <div class="rare__score"><span class="rare__num" id="rareNum"></span><span class="rare__bar" aria-hidden="true"><i id="rareBar"></i></span></div>
+          <p class="rare__more" id="rareMore"></p>
+          <button class="btn btn--primary" id="rareNext" type="button">Next question</button>
+        </div>
+      </div>
+
+      <div class="rare__end" id="rareEnd" hidden>
+        <p class="hand rare__big" id="rareFinal"></p>
+        <p id="rareRank"></p>
+        <p class="rare__fine" id="rareBest"></p>
+        <button class="btn btn--primary" id="rareAgain" type="button">Play again</button>
+      </div>
+    </section>
+
+    <!-- 2. Plushie pairs -->
+    <section class="game" id="game-pairs" aria-labelledby="pairsTitle" hidden>
+      <h2 id="pairsTitle" class="game__title">Plushie pairs</h2>
+      <p class="game__how">Turn two cards over. If they match, they stay. Find all eight pairs in as few turns as you can.</p>
+      <p class="pairs__stats"><span id="pairsMoves">0 turns</span> <span id="pairsBest" class="pairs__best"></span></p>
+      <div class="pairs" id="pairs" role="group" aria-label="Cards"></div>
+      <p class="pairs__done hand" id="pairsDone" role="status"></p>
+      <button class="btn btn--quiet" id="pairsAgain" type="button">Shuffle and start again</button>
+    </section>
+
+    <!-- 3. Star catcher -->
+    <section class="game" id="game-stars" aria-labelledby="starsTitle" hidden>
+      <h2 id="starsTitle" class="game__title">Star catcher</h2>
+      <p class="game__how">Slide the tray left and right (mouse, finger or the arrow keys). Catch the <strong>stars</strong> for +1. Dodge the round <strong>ink blots</strong>: each one you catch costs 2. You have thirty seconds.</p>
+      <p class="stars__stats"><span id="starsTime">30 s</span><span id="starsScore">0 points</span><span id="starsBest" class="pairs__best"></span></p>
+      <div class="stars__wrap"><canvas id="starsCanvas" width="480" height="600" aria-label="Star catcher game area" tabindex="0"></canvas></div>
+      <button class="btn btn--primary" id="starsGo" type="button">Start</button>
+      <p class="stars__msg hand" id="starsMsg" role="status"></p>
+    </section>
+  </main>
+
+  <script src="js/games-data.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>
