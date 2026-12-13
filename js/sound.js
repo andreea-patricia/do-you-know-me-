@@ -1,8 +1,7 @@
-/* Opt-in sound. Everything is generated in the browser: a slow drone, soft bells, small click sounds. */
+/* Opt-in sound. Everything is generated in the browser: a little jazz band that changes mood room by room, plus small click sounds. */
 (function () {
   "use strict";
-  var ctx = null, master = null, bus = null, on = false, bellTimer = null, suspendTimer = null;
-  var NOTES = [220, 261.63, 293.66, 329.63, 392, 440, 523.25]; // A minor pentatonic
+  var ctx = null, master = null, bus = null, on = false, band = null, bandTimer = null, suspendTimer = null, wantMood = "galaxy";
 
   function build() {
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -17,31 +16,9 @@
     var wet = ctx.createGain(); wet.gain.value = 0.5;
     bus.connect(master); bus.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(master);
 
-    // drone
-    var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = 0.5; lp.connect(master);
-    var lfo = ctx.createOscillator(); lfo.frequency.value = 0.05;
-    var lfoGain = ctx.createGain(); lfoGain.gain.value = 180; lfo.connect(lfoGain); lfoGain.connect(lp.frequency); lfo.start();
-    [[55, "sine", 0.34], [55.4, "sine", 0.2], [82.41, "triangle", 0.12], [110, "sine", 0.16], [164.81, "triangle", 0.05]].forEach(function (d) {
-      var o = ctx.createOscillator(); o.type = d[1]; o.frequency.value = d[0];
-      var g = ctx.createGain(); g.gain.value = d[2];
-      o.connect(g); g.connect(lp); o.start();
-    });
+    band = window.AP.jazz.create(ctx, master);
+    band.setMood(wantMood);
     return true;
-  }
-
-  function bell() {
-    if (!on || !ctx) return;
-    var f = NOTES[Math.floor(Math.random() * NOTES.length)];
-    var t = ctx.currentTime;
-    [[1, 0.09], [2.01, 0.025]].forEach(function (p) {
-      var o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f * p[0];
-      var g = ctx.createGain();
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(p[1], t + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 3.8);
-    });
-    bellTimer = setTimeout(bell, 2600 + Math.random() * 4200);
   }
 
   function setUi(state) {
@@ -61,10 +38,11 @@
         ctx.resume();
         master.gain.cancelScheduledValues(t);
         master.gain.setValueAtTime(master.gain.value, t);
-        master.gain.linearRampToValueAtTime(0.5, t + 2.5);
-        clearTimeout(bellTimer); bellTimer = setTimeout(bell, 1200);
+        master.gain.linearRampToValueAtTime(0.5, t + 1.5);
+        band.reset(t + 0.2); clearInterval(bandTimer);
+        bandTimer = setInterval(function () { band.schedule(ctx.currentTime + 0.4); }, 80);
       } else {
-        clearTimeout(bellTimer);
+        clearInterval(bandTimer);
         master.gain.cancelScheduledValues(t);
         master.gain.setValueAtTime(master.gain.value, t);
         master.gain.linearRampToValueAtTime(0, t + 1.2);
@@ -72,6 +50,12 @@
       }
       setUi(on);
       return on;
+    },
+    mood: function (name) { wantMood = name; if (band) band.setMood(name); },
+    duck: function (ms) { // quieten the band for a moment (the piano room does this while you play)
+      if (!band || !on) return;
+      band.setDuck(0.35, ctx.currentTime); clearTimeout(api._duck);
+      api._duck = setTimeout(function () { if (band) band.setDuck(1, ctx.currentTime); }, ms || 3000);
     },
     paper: function (back) { // a soft swish of paper
       if (!on || !ctx) return;

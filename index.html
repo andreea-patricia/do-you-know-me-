@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="css/rooms.css">
   <link rel="stylesheet" href="css/piano.css">
   <link rel="stylesheet" href="css/sketch.css">
+  <link rel="stylesheet" href="css/books.css">
 </head>
 <body class="is-entry">
   <a class="skip" href="cv.html">Skip to the plain CV</a>
@@ -304,6 +305,40 @@
         </div>
         <p class="secrets hand">secrets found <span id="secretCount">0</span> of <span id="secretTotal">16</span></p>
       </div>
+      <p class="room__next hand"><a class="scroll-cue" href="#books">Scroll down. The bookshelf <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </section>
+
+    <section class="room books" id="books" aria-labelledby="booksTitle">
+      <div class="room__head">
+        <p class="room__label hand">room four</p>
+        <h2 id="booksTitle">The bookshelf</h2>
+        <p>Pull out a spine to see what it is. The top shelf is what I'm reading right now. Everything below is waiting for 2027.</p>
+      </div>
+      <div class="case">
+        <div class="case__lamp" aria-hidden="true"></div>
+        <div class="shelf shelf--now">
+          <p class="shelf__tag hand" aria-hidden="true">reading now</p>
+          <div class="shelf__row" id="nowRow"></div>
+          <button class="plush" id="plushBtn" type="button" aria-label="Pusheen, sitting on the shelf. Tap to say hello."><img src="assets/toys/pusheen-1.webp" alt="" width="200" height="200" loading="lazy" decoding="async"></button>
+        </div>
+        <div class="shelves" id="shelves"></div>
+      </div>
+      <aside class="bookcard" id="bookCard" aria-live="polite">
+        <p class="bookcard__hint hand" id="bookHint">Pick a book.</p>
+        <div class="bookcard__body" id="bookBody" hidden>
+          <p class="bookcard__status hand" id="bookStatus"></p>
+          <h3 class="bookcard__title" id="bookTitle"></h3>
+          <p class="bookcard__by" id="bookBy"></p>
+          <button class="btn btn--quiet" id="bookStar" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.7 6.2 20.1l1.5-6.4L2.8 9.4l6.5-.6z" fill="currentColor"/></svg>
+            <span>Star this book</span>
+          </button>
+        </div>
+      </aside>
+      <div class="books__tools"><button class="btn btn--quiet" id="booksStar" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.7 6.2 20.1l1.5-6.4L2.8 9.4l6.5-.6z" fill="currentColor"/></svg>
+        <span>Star this room</span>
+      </button></div>
     </section>
 
     <dialog class="lightbox" id="lightbox" aria-label="Drawing, full size">
@@ -338,6 +373,7 @@
   </aside>
 
   <script src="js/stars.js"></script>
+  <script src="js/jazz.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/starfield.js"></script>
   <script src="js/brain.js"></script>
@@ -349,5 +385,7 @@
   <script src="js/piano.js"></script>
   <script src="js/doodles.js"></script>
   <script src="js/sketchbook.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/moods.js"></script>
 </body>
 </html>

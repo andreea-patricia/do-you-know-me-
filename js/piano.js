@@ -97,6 +97,7 @@
   function press(mi, vel) {
     if (!keys[mi] || down[mi]) return;
     var v = start(mi, vel);
+    if (AP.sound && AP.sound.duck) AP.sound.duck(3500);
     down[mi] = { v: v };
     keys[mi].classList.add("is-down");
     star(keys[mi]);

@@ -28,12 +28,12 @@
   }
 
   function setInert(el, v) { if (el) { if (v) el.setAttribute("inert", ""); else el.removeAttribute("inert"); } }
-  setInert(galaxy, true); setInert(header, true); setInert($("puzzle"), true); setInert($("piano"), true); setInert($("sketch"), true);
+  setInert(galaxy, true); setInert(header, true); setInert($("puzzle"), true); setInert($("piano"), true); setInert($("sketch"), true); setInert($("books"), true);
 
   $("enterBtn").addEventListener("click", function () {
     AP.sound.click();
     body.classList.remove("is-entry");
-    setInert(galaxy, false); setInert(header, false); setInert($("puzzle"), false); setInert($("piano"), false); setInert($("sketch"), false);
+    setInert(galaxy, false); setInert(header, false); setInert($("puzzle"), false); setInert($("piano"), false); setInert($("sketch"), false); setInert($("books"), false);
     galaxyStars.size(); galaxyStars.draw(0); galaxyStars.start();
     layout();
     setTimeout(function () { entryStars.stop(); }, 1200);
