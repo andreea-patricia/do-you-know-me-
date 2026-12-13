@@ -80,6 +80,83 @@
     ] },
     { cat: "music", q: "Name a song by Chase Atlantic.", a: [
       "4|swim", "14|into it", "25|friends", "30|consume", "38|heaven and back", "40|okay", "45|church/slow down", "55|falling", "60|drugs and money/drugs & money", "65|cassie", "72|triggered/her"
+    ] }    ,
+    { cat: "kickboxing", q: "Name a kickboxing or Muay Thai technique.", a: [
+      "5|jab", "8|cross/straight/straight punch", "10|hook/left hook/right hook/roundhouse kick/roundhouse/round kick", "12|uppercut", "20|knee/knee strike", "25|low kick/leg kick/elbow/elbow strike",
+      "30|teep/front kick/push kick", "35|head kick/high kick", "40|body shot/body kick/liver shot", "45|clinch/counter/counter punch", "50|switch kick", "55|spinning back kick/overhand/overhand right",
+      "60|axe kick/slip/hook kick", "65|check/checking a kick/kick check", "70|parry/sweep/shin block/block", "75|bob and weave/bobbing and weaving", "78|feint", "80|superman punch/cut kick",
+      "82|flying knee/jumping knee", "85|spinning backfist/oblique kick/backfist", "92|question mark kick"
+    ] },
+    { cat: "books", q: "Name a Gothic novel.", a: [
+      "3|frankenstein", "4|dracula", "15|wuthering heights/jekyll and hyde/dr jekyll and mr hyde/strange case of dr jekyll and mr hyde", "20|jane eyre", "25|the picture of dorian gray/picture of dorian gray/dorian gray/the phantom of the opera/phantom of the opera",
+      "40|rebecca", "50|the fall of the house of usher", "55|the castle of otranto/castle of otranto/the turn of the screw/turn of the screw/interview with the vampire", "58|the haunting of hill house/haunting of hill house",
+      "60|the mysteries of udolpho/mysteries of udolpho/udolpho", "65|carmilla", "70|the monk/northanger abbey/the woman in white/mexican gothic", "88|the italian", "90|melmoth the wanderer/melmoth",
+      "92|uncle silas", "94|vathek", "95|the old english baron", "96|wieland"
+    ] },
+    { cat: "books", q: "Name a book by George Orwell.", a: [
+      "3|1984/nineteen eighty-four/nineteen eighty four/animal farm", "40|down and out in paris and london", "45|homage to catalonia", "55|the road to wigan pier/road to wigan pier",
+      "62|burmese days", "70|shooting an elephant", "75|keep the aspidistra flying", "78|politics and the english language", "82|coming up for air", "85|a clergymans daughter/clergymans daughter/why i write"
+    ] },
+    { cat: "books", q: "Name a book by Aldous Huxley.", a: [
+      "3|brave new world", "40|the doors of perception/doors of perception", "50|island", "70|brave new world revisited", "75|point counter point", "78|eyeless in gaza", "80|heaven and hell",
+      "82|crome yellow", "85|antic hay", "88|the perennial philosophy/perennial philosophy", "90|after many a summer", "92|ape and essence/those barren leaves", "96|time must have a stop/the genius and the goddess"
+    ] },
+    { cat: "books", q: "Name a work by Oscar Wilde.", a: [
+      "3|the picture of dorian gray/picture of dorian gray/dorian gray", "6|the importance of being earnest/importance of being earnest", "30|the happy prince/happy prince", "35|lady windermeres fan",
+      "40|an ideal husband/ideal husband/the selfish giant/selfish giant", "45|salome", "50|the canterville ghost/canterville ghost", "55|a woman of no importance/woman of no importance", "60|de profundis/the ballad of reading gaol/ballad of reading gaol",
+      "70|the nightingale and the rose/nightingale and the rose", "82|lord arthur saviles crime", "88|a house of pomegranates/the star-child/the star child", "90|the decay of lying/the soul of man under socialism", "92|the remarkable rocket", "95|vera/the duchess of padua"
+    ] },
+    { cat: "books", q: "Name a famous Russian writer.", a: [
+      "3|tolstoy/leo tolstoy", "4|dostoevsky/dostoyevsky/fyodor dostoevsky", "8|chekhov/anton chekhov", "10|pushkin/alexander pushkin", "15|gogol/nikolai gogol", "30|solzhenitsyn", "35|nabokov/pasternak",
+      "40|bulgakov/mikhail bulgakov/turgenev", "50|lermontov", "55|gorky/maxim gorky", "60|akhmatova/anna akhmatova", "70|mayakovsky", "78|tsvetaeva/brodsky", "80|goncharov", "82|sholokhov",
+      "85|yesenin/zamyatin/bunin/mandelstam/krylov", "90|leskov/babel/strugatsky/pelevin", "92|platonov/grossman/kharms", "94|bely/shalamov", "95|sorokin", "96|ilf and petrov/karamzin", "98|ulitskaya/saltykov-shchedrin/garshin"
+    ] },
+    { cat: "books", q: "Name a French writer or philosopher.", a: [
+      "4|camus/albert camus", "5|victor hugo/hugo", "8|sartre/jean-paul sartre", "10|voltaire/jules verne/verne", "12|descartes", "15|dumas/alexandre dumas", "18|saint-exupery/antoine de saint-exupery", "20|proust/moliere/rousseau",
+      "25|flaubert", "28|de beauvoir/simone de beauvoir/beauvoir", "30|balzac/zola/baudelaire", "40|maupassant", "45|rimbaud", "50|montesquieu/foucault/pascal", "55|diderot/stendhal/montaigne", "60|la fontaine",
+      "62|colette", "65|verlaine/derrida", "70|duras/houellebecq/gide/cocteau/rabelais/racine", "75|genet/ionesco/corneille", "78|barthes", "80|mallarme/apollinaire", "82|celine", "85|perec/sagan", "90|queneau", "94|yourcenar", "98|echenoz"
+    ] },
+    { cat: "science", q: "Name a part of the brain.", a: [
+      "8|frontal lobe/cerebellum", "10|cortex/cerebral cortex", "12|hippocampus/amygdala", "15|cerebrum", "18|temporal lobe", "20|brainstem/brain stem", "25|parietal lobe/occipital lobe", "30|prefrontal cortex",
+      "35|hypothalamus/thalamus", "40|corpus callosum/motor cortex", "42|visual cortex", "45|pituitary gland/pituitary", "50|medulla/medulla oblongata/limbic system", "55|pons/pineal gland", "62|basal ganglia/brocas area",
+      "70|wernickes area", "72|somatosensory cortex", "75|midbrain", "85|cingulate cortex/insula/striatum/olfactory bulb", "90|nucleus accumbens/substantia nigra", "94|fornix/putamen/caudate/caudate nucleus", "96|septum", "97|globus pallidus"
+    ] },
+    { cat: "trains", q: "Name a part of a steam locomotive.", a: [
+      "8|engine", "10|boiler/funnel/chimney/smokestack/wheels/wheel", "15|cab/driving wheels/driving wheel", "22|coal/brake/brakes", "25|firebox/tender", "30|piston/pistons/whistle/headlamp/headlight/water tank", "40|cylinder/cylinders",
+      "45|connecting rod", "55|coupling rod/cowcatcher/pilot", "60|buffer/buffers/bogie", "65|regulator/smokebox", "70|safety valve/valve gear", "72|steam dome/dome", "78|injector", "82|sandbox/sand box", "85|crosshead/boiler tubes/tubes/firedoor/fire door/reverser/reversing lever",
+      "88|superheater", "90|eccentric/blast pipe/blastpipe/lubricator", "92|cylinder cock/cylinder cocks", "94|walschaerts valve gear/walschaerts"
+    ] },
+    { cat: "art", q: "Name a famous painting.", a: [
+      "2|mona lisa/the mona lisa", "4|starry night/the starry night", "8|the scream/scream", "12|the last supper/last supper", "15|girl with a pearl earring", "20|the persistence of memory/persistence of memory", "25|the birth of venus/birth of venus/guernica/sunflowers/the kiss",
+      "30|the great wave/the great wave off kanagawa/great wave off kanagawa", "35|water lilies", "40|the night watch/night watch", "45|american gothic", "55|las meninas/nighthawks/impression sunrise/liberty leading the people", "60|the garden of earthly delights/garden of earthly delights",
+      "65|wanderer above the sea of fog", "70|ophelia/the school of athens/school of athens/the treachery of images", "75|the hay wain/hay wain", "78|saturn devouring his son/les demoiselles davignon/the son of man/son of man", "80|a sunday afternoon on the island of la grande jatte/la grande jatte/the raft of the medusa/raft of the medusa",
+      "82|the arnolfini portrait/arnolfini portrait", "85|the lady of shalott/lady of shalott", "88|the fighting temeraire/fighting temeraire/bal du moulin de la galette", "90|black square", "92|composition viii"
+    ] },
+    { cat: "art", q: "Name a famous artist.", a: [
+      "3|van gogh/vincent van gogh/picasso/pablo picasso/da vinci/leonardo da vinci/leonardo", "5|monet/claude monet", "8|dali/salvador dali/michelangelo", "10|rembrandt", "12|frida kahlo/kahlo/warhol/andy warhol", "15|banksy",
+      "20|klimt/gustav klimt", "25|munch/edvard munch/matisse/renoir", "28|vermeer", "30|caravaggio/degas/manet", "35|hokusai/turner", "38|gauguin", "40|magritte/goya/pollock/jackson pollock/basquiat/cezanne", "45|bosch/hieronymus bosch/toulouse-lautrec/chagall",
+      "50|kandinsky/mondrian/constable", "55|egon schiele/schiele/francis bacon/modigliani/georgia okeeffe/hopper/edward hopper/yayoi kusama/kusama/hockney/seurat", "60|rothko", "65|bruegel", "70|mucha/alphonse mucha/lucian freud/sargent",
+      "80|artemisia gentileschi/gentileschi/rossetti/millais", "82|redon/odilon redon", "85|de chirico/giorgio de chirico/hilma af klint/af klint/waterhouse", "90|gustave moreau/moreau/paula rego", "92|beksinski/leonora carrington/kathe kollwitz/kollwitz", "94|remedios varo/varo"
+    ] },
+    { cat: "anime", q: "Name an anime.", a: [
+      "3|naruto", "4|one piece/dragon ball/dragon ball z", "5|attack on titan/pokemon", "6|death note/demon slayer", "8|my hero academia", "10|jujutsu kaisen", "12|bleach", "15|chainsaw man/fullmetal alchemist/fullmetal alchemist brotherhood",
+      "20|spy x family/one punch man/spirited away/tokyo ghoul/hunter x hunter/sword art online", "25|neon genesis evangelion/evangelion/haikyuu/sailor moon/howls moving castle/fairy tail", "28|black clover", "30|cowboy bebop/your name/princess mononoke",
+      "35|tokyo revengers", "40|dandadan/dr stone/kikis delivery service", "45|steins gate/steins;gate/akira/blue lock", "48|re zero/rezero", "50|berserk/frieren/oshi no ko/fruits basket", "55|monster/ghost in the shell/mob psycho 100/trigun/cyberpunk edgerunners/samurai champloo",
+      "60|vinland saga/kaiju no 8", "65|violet evergarden/bocchi the rock/ouran high school host club", "75|perfect blue", "78|flcl/hells paradise/made in abyss", "80|paprika/nana", "85|mushishi", "88|serial experiments lain/lain/paranoia agent/ping pong the animation", "90|ergo proxy", "96|texhnolyze"
+    ] },
+    { cat: "places", q: "Name a city in France.", a: [
+      "2|paris", "8|marseille", "10|lyon/nice", "15|toulouse/bordeaux", "25|strasbourg/nantes/lille/cannes", "30|montpellier", "38|calais", "40|grenoble/dijon/avignon/saint-tropez/saint tropez", "45|rennes", "50|reims/rouen/aix-en-provence/aix en provence",
+      "55|annecy/orleans", "60|nimes/la rochelle/chamonix", "62|le havre/toulon/tours/metz", "65|le mans/lourdes", "68|nancy/brest", "70|saint-etienne/saint etienne/angers/amiens/caen/biarritz/carcassonne/colmar/dunkirk/dunkerque",
+      "75|arles", "78|limoges/clermont-ferrand/clermont ferrand", "80|perpignan/besancon", "85|poitiers/mulhouse", "90|troyes/albi", "96|cahors/tarbes", "97|rodez"
+    ] },
+    { cat: "computers", q: "Name a Linux or terminal command.", a: [
+      "5|ls/cd", "8|sudo", "12|rm", "15|cp/mv/mkdir/cat", "20|grep", "25|chmod/pwd", "28|touch/echo", "30|man/git", "32|ssh", "38|nano", "40|find/tar/curl/wget/vim/apt", "45|ps/kill/top", "55|head/tail",
+      "60|chown", "62|history", "70|df/du/whoami/sort/htop", "78|awk/sed/diff", "80|wc/which", "82|ln/uniq/systemctl", "85|xargs/uname", "88|cut/dd", "90|tee/crontab/journalctl", "92|tr/lsblk", "94|nohup"
+    ] },
+    { cat: "computers", q: "Name an HTML tag.", a: [
+      "5|div/p/paragraph", "8|a/html/anchor", "10|img/h1", "12|span/body", "15|ul/li/head", "18|title", "20|table/form/input/button", "25|script", "30|style/br", "35|link", "40|meta/nav/header/footer/strong", "45|em/hr",
+      "50|section", "55|article/svg/label", "60|main/video/select", "62|aside/iframe/textarea/code", "65|audio", "70|canvas/pre", "75|blockquote", "78|figure", "82|details", "84|summary", "85|figcaption/picture", "88|dialog",
+      "90|template/source/progress/abbr/time", "92|fieldset/mark", "94|legend/meter", "95|track/datalist", "96|slot", "99|wbr"
     ] }
   ];
 
