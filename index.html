@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Andreea-Patricia · hey, have you heard?</title>
+  <meta name="description" content="A walk through the mind of Andreea-Patricia: artist, coder, teacher, reader. Enter the galaxy, or skip straight to the CV.">
+  <meta name="theme-color" content="#120d0e">
+  <link rel="canonical" href="https://andreea-patricia.github.io/do-you-know-me-/">
+  <meta property="og:url" content="https://andreea-patricia.github.io/do-you-know-me-/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Andreea-Patricia · hey, have you heard?">
+  <meta property="og:description" content="Step inside a mind made of art, code, books and music.">
+  <meta property="og:image" content="https://andreea-patricia.github.io/do-you-know-me-/assets/og/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ink drawing of a cat next to the words Andreea-Patricia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Andreea-Patricia · hey, have you heard?">
+  <meta name="twitter:description" content="Step inside a mind made of art, code, books and music.">
+  <meta name="twitter:image" content="https://andreea-patricia.github.io/do-you-know-me-/assets/og/preview.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/AndreeaHand.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/entry.css">
+  <link rel="stylesheet" href="css/galaxy.css">
+  <link rel="stylesheet" href="css/rooms.css">
+  <link rel="stylesheet" href="css/piano.css">
+  <link rel="stylesheet" href="css/sketch.css">
+</head>
+<body class="is-entry">
+  <a class="skip" href="cv.html">Skip to the plain CV</a>
+
+  <header class="top" id="top" aria-label="Site">
+    <a class="top__mark hand" href="./" aria-label="Andreea-Patricia, home">Andreea-Patricia</a>
+    <div class="top__tools">
+      <button class="chip" id="soundBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span id="soundLabel">Sound off</span>
+      </button>
+      <button class="chip" id="constellationBtn" type="button" aria-label="Your stars">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.7 6.2 20.1l1.5-6.4L2.8 9.4l6.5-.6z" fill="currentColor"/></svg>
+        <span id="starCount">0</span>
+      </button>
+      <a class="chip" href="cv.html">CV</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ENTRY -->
+    <section class="entry" id="entry" aria-label="Welcome">
+      <div class="entry__fade">
+        <canvas class="starfield" id="entryStars" aria-hidden="true"></canvas>
+        <div class="entry__center">
+          <h1 class="entry__line" id="entryLine" aria-label="hey, have you heard?">
+            <span class="entry__typed" aria-hidden="true"></span><span class="entry__caret" aria-hidden="true"></span>
+          </h1>
+          <div class="entry__actions" id="entryActions">
+            <button class="btn btn--primary" id="enterBtn" type="button">Enter my mind</button>
+            <a class="btn btn--quiet" href="cv.html">Just the CV <span class="hint">no animations</span></a>
+          </div>
+          <p class="entry__note hand">Sound is off. You can switch it on inside.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALAXY -->
+    <section class="galaxy" id="galaxy" aria-label="The galaxy of my mind">
+      <div class="nebula" aria-hidden="true"></div>
+      <canvas class="starfield" id="galaxyStars" aria-hidden="true"></canvas>
+      <div class="galaxy__inner" id="galaxyInner">
+        <p class="galaxy__intro hand">Welcome to my brain. Every planet is something that lives in it. Tap one.</p>
+        <div class="stage" id="stage">
+          <canvas class="brain" id="brain" aria-hidden="true"></canvas>
+          <svg class="stage__rings" id="rings" aria-hidden="true"></svg>
+          <svg class="stage__syn" id="synapses" aria-hidden="true"></svg>
+          <svg class="stage__lines" id="lines" aria-hidden="true"></svg>
+          <button class="sun" id="sun" type="button" aria-label="The star at the centre: what everything orbits">
+            <span class="sun__rays"></span><span class="sun__glow"></span><span class="sun__core"></span>
+          </button>
+          <div id="planets"></div>
+        </div>
+        <p class="galaxy__outro hand" id="galaxyOutro"><a class="scroll-cue" href="#puzzle">Scroll down. A puzzle is waiting <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      <noscript><p class="galaxy__noscript">The galaxy needs JavaScript. <a href="cv.html">Read the plain CV instead.</a></p></noscript>
+
+      <button class="corn" id="corn" type="button" aria-label="Corn the duck. Say hello.">
+        <img src="assets/toys/corn.webp" alt="" width="340" height="560">
+        <span class="corn__hat" aria-hidden="true"></span>
+      </button>
+      <p class="corn__bubble hand" id="cornBubble" role="status" hidden></p>
+    </section>
+
+    <!-- PUZZLE -->
+    <div class="train-strip" id="trainStrip" aria-hidden="true">
+      <div class="train-strip__stars"></div>
+      <p class="train-strip__hint hand">tap the train</p>
+      <svg class="train-strip__scene" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <circle cx="1010" cy="26" r="46" fill="#efe8e5" opacity=".05"/><circle cx="1010" cy="26" r="16" fill="#efe8e5" opacity=".85"/><circle cx="1004" cy="22" r="16" fill="#1b1315" opacity=".0"/>
+        <path d="M0 100 L0 62 Q90 30 180 58 T360 52 T560 60 T760 44 T960 60 T1200 48 L1200 100Z" fill="#251a1d"/>
+        <path d="M0 100 L0 78 Q120 56 240 74 T480 70 T720 76 T960 66 T1200 74 L1200 100Z" fill="#1b1315"/>
+        <g fill="#0f0b0c"><path d="M120 100 l12 -34 l12 34z"/><path d="M146 100 l9 -26 l9 26z"/><path d="M430 100 l11 -32 l11 32z"/><path d="M700 100 l12 -36 l12 36z"/><path d="M727 100 l9 -26 l9 26z"/><path d="M1090 100 l11 -32 l11 32z"/></g>
+        <g stroke="#3a2a2e" stroke-width="3"><line x1="300" y1="100" x2="300" y2="58"/><line x1="880" y1="100" x2="880" y2="58"/></g>
+        <circle cx="300" cy="56" r="14" fill="#efe8e5" opacity=".1"/><circle cx="300" cy="56" r="4" fill="#efe8e5" opacity=".85"/>
+        <circle cx="880" cy="56" r="14" fill="#efe8e5" opacity=".1"/><circle cx="880" cy="56" r="4" fill="#efe8e5" opacity=".85"/>
+      </svg>
+      <div class="train-strip__ground"></div>
+      <div class="train-strip__sleepers"></div>
+      <div class="train-strip__rail"></div>
+      <button class="train" id="train" type="button" tabindex="-1">
+          <svg viewBox="-330 0 1622 122" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="tShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe8e5" stop-opacity=".22"/><stop offset=".3" stop-color="#efe8e5" stop-opacity=".08"/><stop offset=".7" stop-color="#120d0e" stop-opacity=".12"/><stop offset="1" stop-color="#120d0e" stop-opacity=".4"/></linearGradient>
+<linearGradient id="tBeam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#efe8e5" stop-opacity=".5"/><stop offset=".35" stop-color="#efe8e5" stop-opacity=".18"/><stop offset=".7" stop-color="#efe8e5" stop-opacity=".05"/><stop offset="1" stop-color="#efe8e5" stop-opacity="0"/></linearGradient>
+<radialGradient id="tGlow"><stop offset="0" stop-color="#efe8e5" stop-opacity=".28"/><stop offset=".6" stop-color="#efe8e5" stop-opacity=".08"/><stop offset="1" stop-color="#efe8e5" stop-opacity="0"/></radialGradient>
+</defs><g class="train__smoke" id="trainSmoke"><circle cx="62" cy="2" r="9"/><circle cx="62" cy="2" r="9"/><circle cx="62" cy="2" r="9"/></g><g class="train__car">
+<polygon points="34,58 -330,28 -330,104 34,76" fill="url(#tBeam)"/>
+<rect x="14" y="84" width="250" height="9" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/>
+<path d="M30 92 L2 118 L38 118 Z" fill="#3a2a2e" stroke="#120d0e" stroke-width="2.5"/><path d="M26 96 L14 112 M20 96 L9 112" stroke="#9a8d90" stroke-width="1.5" opacity=".6"/>
+<rect x="34" y="38" width="172" height="48" rx="24" fill="#7b1e2b" stroke="#120d0e" stroke-width="2.5"/>
+<rect x="34" y="38" width="172" height="48" rx="24" fill="url(#tShade)"/>
+<rect x="44" y="43" width="150" height="7" rx="3.5" fill="#efe8e5" opacity=".16"/>
+<g stroke="#120d0e" stroke-width="2" opacity=".55"><line x1="78" y1="40" x2="78" y2="84"/><line x1="128" y1="40" x2="128" y2="84"/><line x1="176" y1="42" x2="176" y2="82"/></g>
+<path d="M44 70 H196" stroke="#efe8e5" stroke-width="2" opacity=".35"/><path d="M44 76 H196" stroke="#efe8e5" stroke-width="1" opacity=".25"/>
+<g fill="#efe8e5" opacity=".55"><circle cx="86" cy="58" r="1.3"/><circle cx="92" cy="58" r="1.3"/><circle cx="98" cy="58" r="1.3"/><circle cx="104" cy="58" r="1.3"/><circle cx="112" cy="58" r="1.3"/><circle cx="118" cy="58" r="1.3"/><circle cx="124" cy="58" r="1.3"/><circle cx="134" cy="58" r="1.3"/><circle cx="140" cy="58" r="1.3"/><circle cx="146" cy="58" r="1.3"/><circle cx="152" cy="58" r="1.3"/><circle cx="160" cy="58" r="1.3"/><circle cx="166" cy="58" r="1.3"/><circle cx="172" cy="58" r="1.3"/></g>
+<path d="M50 52 Q120 44 190 52" fill="none" stroke="#9a8d90" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="30" y="42" width="14" height="40" rx="5" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><circle cx="30" cy="58" r="6" fill="#efe8e5" stroke="#120d0e" stroke-width="2"/><circle cx="30" cy="58" r="14" fill="url(#tGlow)"/>
+<path d="M52 36 L52 24 L45 10 L79 10 L72 24 L72 36 Z" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><rect x="42" y="5" width="40" height="7" rx="3.5" fill="#3a2a2e" stroke="#120d0e" stroke-width="2.5"/><path d="M56 22 H68" stroke="#9a8d90" stroke-width="2" opacity=".6"/>
+<ellipse cx="108" cy="36" rx="15" ry="11" fill="#5b3b2b" stroke="#120d0e" stroke-width="2.5"/><path d="M97 33 Q108 25 119 33" stroke="#efe8e5" opacity=".25" fill="none" stroke-width="2"/>
+<ellipse cx="150" cy="36" rx="10" ry="8" fill="#5b3b2b" stroke="#120d0e" stroke-width="2.5"/>
+<g><path d="M138 28 L141 20 L147 20 L150 28 Z" fill="#9a8d90" stroke="#120d0e" stroke-width="2"/><circle cx="144" cy="19" r="2.2" fill="#9a8d90"/></g>
+<rect x="196" y="14" width="70" height="72" rx="5" fill="#5a2f5c" stroke="#120d0e" stroke-width="2.5"/><rect x="196" y="14" width="70" height="72" rx="5" fill="url(#tShade)"/>
+<rect x="188" y="8" width="86" height="9" rx="3" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/>
+<rect x="208" y="28" width="32" height="27" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2.5"/><line x1="224" y1="28" x2="224" y2="55" stroke="#120d0e" stroke-width="2"/>
+<circle cx="219" cy="45" r="4" fill="#5a2f5c"/><path d="M211 55 Q219 47 227 55Z" fill="#5a2f5c"/>
+<rect x="206" y="62" width="50" height="16" rx="2" fill="#120d0e" opacity=".35"/><path d="M231 70 l1.5 3 3.3.4-2.4 2.2.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.2 3.3-.4z" fill="#efe8e5" opacity=".7"/>
+<rect class="rod" x="92" y="96" width="104" height="5" rx="2" fill="#9a8d90" stroke="#120d0e" stroke-width="2.5"/>
+<g class="wheel"><circle cx="56" cy="107" r="12" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="56" y1="98" x2="56" y2="116" transform="rotate(0.0 56 107)" stroke="#9a8d90" stroke-width="1.5"/><line x1="56" y1="98" x2="56" y2="116" transform="rotate(90.0 56 107)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="56" cy="107" r="3" fill="#9a8d90"/><circle cx="56" cy="100" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="100" cy="98" r="21" fill="#1b1315" stroke="#9a8d90" stroke-width="3"/><line x1="100" y1="80" x2="100" y2="116" transform="rotate(0.0 100 98)" stroke="#9a8d90" stroke-width="2"/><line x1="100" y1="80" x2="100" y2="116" transform="rotate(60.0 100 98)" stroke="#9a8d90" stroke-width="2"/><line x1="100" y1="80" x2="100" y2="116" transform="rotate(120.0 100 98)" stroke="#9a8d90" stroke-width="2"/><circle cx="100" cy="98" r="4" fill="#9a8d90"/><circle cx="100" cy="82" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="150" cy="98" r="21" fill="#1b1315" stroke="#9a8d90" stroke-width="3"/><line x1="150" y1="80" x2="150" y2="116" transform="rotate(0.0 150 98)" stroke="#9a8d90" stroke-width="2"/><line x1="150" y1="80" x2="150" y2="116" transform="rotate(60.0 150 98)" stroke="#9a8d90" stroke-width="2"/><line x1="150" y1="80" x2="150" y2="116" transform="rotate(120.0 150 98)" stroke="#9a8d90" stroke-width="2"/><circle cx="150" cy="98" r="4" fill="#9a8d90"/><circle cx="150" cy="82" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="200" cy="98" r="21" fill="#1b1315" stroke="#9a8d90" stroke-width="3"/><line x1="200" y1="80" x2="200" y2="116" transform="rotate(0.0 200 98)" stroke="#9a8d90" stroke-width="2"/><line x1="200" y1="80" x2="200" y2="116" transform="rotate(60.0 200 98)" stroke="#9a8d90" stroke-width="2"/><line x1="200" y1="80" x2="200" y2="116" transform="rotate(120.0 200 98)" stroke="#9a8d90" stroke-width="2"/><circle cx="200" cy="98" r="4" fill="#9a8d90"/><circle cx="200" cy="82" r="2" fill="#efe8e5"/></g>
+</g>
+<g class="train__car"><rect x="264" y="42" width="120" height="50" rx="4" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><path d="M270 42 Q282 20 302 30 Q314 14 334 28 Q356 18 378 42 Z" fill="#120d0e" stroke="#120d0e" stroke-width="2.5"/>
+<path d="M280 34 l8 -4 M318 26 l8 2 M352 30 l6 4" stroke="#3a2a2e" stroke-width="3" stroke-linecap="round"/>
+<rect x="268" y="74" width="112" height="4" fill="#5b3b2b" opacity=".7"/>
+<text x="324" y="66" text-anchor="middle" font-family="Andreea Hand, Georgia, serif" font-size="19" fill="#efe8e5" opacity=".85">A-P</text>
+<g class="train__car2" ><circle cx="324" cy="96" r="0"/></g><g class="wheel"><circle cx="296" cy="108" r="11" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="296" y1="100" x2="296" y2="116" transform="rotate(0.0 296 108)" stroke="#9a8d90" stroke-width="1.5"/><line x1="296" y1="100" x2="296" y2="116" transform="rotate(90.0 296 108)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="296" cy="108" r="3" fill="#9a8d90"/><circle cx="296" cy="102" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="350" cy="108" r="11" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="350" y1="100" x2="350" y2="116" transform="rotate(0.0 350 108)" stroke="#9a8d90" stroke-width="1.5"/><line x1="350" y1="100" x2="350" y2="116" transform="rotate(90.0 350 108)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="350" cy="108" r="3" fill="#9a8d90"/><circle cx="350" cy="102" r="2" fill="#efe8e5"/></g></g><g class="train__car"><ellipse cx="477.0" cy="118" rx="79.0" ry="5" fill="url(#tGlow)"/>
+<rect x="384" y="94" width="10" height="5" fill="#120d0e"/><circle cx="390" cy="87" r="3.5" fill="#9a8d90" stroke="#120d0e" stroke-width="2"/>
+<path d="M392 36 Q392 24 406 24 L548 24 Q562 24 562 36 Z" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><rect x="422" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="466" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="510" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/>
+<rect x="392" y="34" width="170" height="60" rx="6" fill="#7b1e2b" stroke="#120d0e" stroke-width="2.5"/><rect x="392" y="34" width="170" height="60" rx="6" fill="url(#tShade)"/>
+<rect x="396" y="38" width="162" height="5" rx="2.5" fill="#efe8e5" opacity=".18"/><g><rect x="410" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="410" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="421" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M413 72 Q421 62 429 72Z" fill="#120d0e" opacity=".65"/><rect x="408" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="440" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="440" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="451" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M443 72 Q451 62 459 72Z" fill="#120d0e" opacity=".65"/><rect x="438" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="470" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="470" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="481" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M473 72 Q481 62 489 72Z" fill="#120d0e" opacity=".65"/><rect x="468" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="500" y="46" width="22" height="26" rx="4" fill="#c9566f" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="500" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="498" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="530" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="530" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="541" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M533 72 Q541 62 549 72Z" fill="#120d0e" opacity=".65"/><rect x="528" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g>
+<rect x="396" y="79" width="162" height="2.5" fill="#efe8e5" opacity=".34"/><rect x="396" y="84" width="162" height="1.2" fill="#efe8e5" opacity=".22"/>
+<g transform="translate(477.0 62)" ><circle r="0"/></g>
+<path transform="translate(548 88) scale(.62)" d="M0 -7 L2 -2.2 L7 -2 L3 1.2 L4.4 6.2 L0 3.4 L-4.4 6.2 L-3 1.2 L-7 -2 L-2 -2.2Z" fill="#efe8e5" opacity=".75"/>
+<rect x="402" y="94" width="150" height="9" fill="#120d0e"/><rect x="459.0" y="100" width="36" height="9" rx="4" fill="#251a1d" stroke="#120d0e" stroke-width="2"/>
+<g class="wheel"><circle cx="422" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="422" y1="104" x2="422" y2="116" transform="rotate(0.0 422 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="422" y1="104" x2="422" y2="116" transform="rotate(90.0 422 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="422" cy="110" r="3" fill="#9a8d90"/><circle cx="422" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="442" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="442" y1="104" x2="442" y2="116" transform="rotate(0.0 442 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="442" y1="104" x2="442" y2="116" transform="rotate(90.0 442 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="442" cy="110" r="3" fill="#9a8d90"/><circle cx="442" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="512" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="512" y1="104" x2="512" y2="116" transform="rotate(0.0 512 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="512" y1="104" x2="512" y2="116" transform="rotate(90.0 512 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="512" cy="110" r="3" fill="#9a8d90"/><circle cx="512" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="532" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="532" y1="104" x2="532" y2="116" transform="rotate(0.0 532 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="532" y1="104" x2="532" y2="116" transform="rotate(90.0 532 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="532" cy="110" r="3" fill="#9a8d90"/><circle cx="532" cy="106" r="2" fill="#efe8e5"/></g></g><g class="train__car"><ellipse cx="657.0" cy="118" rx="79.0" ry="5" fill="url(#tGlow)"/>
+<rect x="564" y="94" width="10" height="5" fill="#120d0e"/><circle cx="570" cy="87" r="3.5" fill="#9a8d90" stroke="#120d0e" stroke-width="2"/>
+<path d="M572 36 Q572 24 586 24 L728 24 Q742 24 742 36 Z" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><rect x="602" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="646" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="690" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/>
+<rect x="572" y="34" width="170" height="60" rx="6" fill="#5a2f5c" stroke="#120d0e" stroke-width="2.5"/><rect x="572" y="34" width="170" height="60" rx="6" fill="url(#tShade)"/>
+<rect x="576" y="38" width="162" height="5" rx="2.5" fill="#efe8e5" opacity=".18"/><g><rect x="590" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="590" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="588" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="620" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="620" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="618" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="650" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="650" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="661" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M653 72 Q661 62 669 72Z" fill="#120d0e" opacity=".65"/><rect x="648" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="680" y="46" width="22" height="26" rx="4" fill="#c9566f" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="680" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="678" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="710" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="710" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="721" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M713 72 Q721 62 729 72Z" fill="#120d0e" opacity=".65"/><rect x="708" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g>
+<rect x="576" y="79" width="162" height="2.5" fill="#efe8e5" opacity=".34"/><rect x="576" y="84" width="162" height="1.2" fill="#efe8e5" opacity=".22"/>
+<g transform="translate(657.0 62)" ><circle r="0"/></g>
+<path transform="translate(728 88) scale(.62)" d="M0 -7 L2 -2.2 L7 -2 L3 1.2 L4.4 6.2 L0 3.4 L-4.4 6.2 L-3 1.2 L-7 -2 L-2 -2.2Z" fill="#efe8e5" opacity=".75"/>
+<rect x="582" y="94" width="150" height="9" fill="#120d0e"/><rect x="639.0" y="100" width="36" height="9" rx="4" fill="#251a1d" stroke="#120d0e" stroke-width="2"/>
+<g class="wheel"><circle cx="602" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="602" y1="104" x2="602" y2="116" transform="rotate(0.0 602 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="602" y1="104" x2="602" y2="116" transform="rotate(90.0 602 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="602" cy="110" r="3" fill="#9a8d90"/><circle cx="602" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="622" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="622" y1="104" x2="622" y2="116" transform="rotate(0.0 622 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="622" y1="104" x2="622" y2="116" transform="rotate(90.0 622 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="622" cy="110" r="3" fill="#9a8d90"/><circle cx="622" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="692" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="692" y1="104" x2="692" y2="116" transform="rotate(0.0 692 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="692" y1="104" x2="692" y2="116" transform="rotate(90.0 692 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="692" cy="110" r="3" fill="#9a8d90"/><circle cx="692" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="712" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="712" y1="104" x2="712" y2="116" transform="rotate(0.0 712 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="712" y1="104" x2="712" y2="116" transform="rotate(90.0 712 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="712" cy="110" r="3" fill="#9a8d90"/><circle cx="712" cy="106" r="2" fill="#efe8e5"/></g></g><g class="train__car"><ellipse cx="837.0" cy="118" rx="79.0" ry="5" fill="url(#tGlow)"/>
+<rect x="744" y="94" width="10" height="5" fill="#120d0e"/><circle cx="750" cy="87" r="3.5" fill="#9a8d90" stroke="#120d0e" stroke-width="2"/>
+<path d="M752 36 Q752 24 766 24 L908 24 Q922 24 922 36 Z" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><rect x="782" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="826" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="870" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/>
+<rect x="752" y="34" width="170" height="60" rx="6" fill="#5b3b2b" stroke="#120d0e" stroke-width="2.5"/><rect x="752" y="34" width="170" height="60" rx="6" fill="url(#tShade)"/>
+<rect x="756" y="38" width="162" height="5" rx="2.5" fill="#efe8e5" opacity=".18"/><g><rect x="770" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="770" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="781" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M773 72 Q781 62 789 72Z" fill="#120d0e" opacity=".65"/><rect x="768" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="800" y="46" width="22" height="26" rx="4" fill="#c9566f" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="800" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="798" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="830" y="46" width="22" height="26" rx="4" fill="#c9566f" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="830" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="828" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="860" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="860" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="858" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="890" y="46" width="22" height="26" rx="4" fill="#c9566f" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="890" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="888" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g>
+<rect x="756" y="79" width="162" height="2.5" fill="#efe8e5" opacity=".34"/><rect x="756" y="84" width="162" height="1.2" fill="#efe8e5" opacity=".22"/>
+<g transform="translate(837.0 62)" ><circle r="0"/></g>
+<path transform="translate(908 88) scale(.62)" d="M0 -7 L2 -2.2 L7 -2 L3 1.2 L4.4 6.2 L0 3.4 L-4.4 6.2 L-3 1.2 L-7 -2 L-2 -2.2Z" fill="#efe8e5" opacity=".75"/>
+<rect x="762" y="94" width="150" height="9" fill="#120d0e"/><rect x="819.0" y="100" width="36" height="9" rx="4" fill="#251a1d" stroke="#120d0e" stroke-width="2"/>
+<g class="wheel"><circle cx="782" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="782" y1="104" x2="782" y2="116" transform="rotate(0.0 782 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="782" y1="104" x2="782" y2="116" transform="rotate(90.0 782 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="782" cy="110" r="3" fill="#9a8d90"/><circle cx="782" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="802" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="802" y1="104" x2="802" y2="116" transform="rotate(0.0 802 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="802" y1="104" x2="802" y2="116" transform="rotate(90.0 802 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="802" cy="110" r="3" fill="#9a8d90"/><circle cx="802" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="872" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="872" y1="104" x2="872" y2="116" transform="rotate(0.0 872 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="872" y1="104" x2="872" y2="116" transform="rotate(90.0 872 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="872" cy="110" r="3" fill="#9a8d90"/><circle cx="872" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="892" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="892" y1="104" x2="892" y2="116" transform="rotate(0.0 892 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="892" y1="104" x2="892" y2="116" transform="rotate(90.0 892 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="892" cy="110" r="3" fill="#9a8d90"/><circle cx="892" cy="106" r="2" fill="#efe8e5"/></g></g><g class="train__car"><ellipse cx="1017.0" cy="118" rx="79.0" ry="5" fill="url(#tGlow)"/>
+<rect x="924" y="94" width="10" height="5" fill="#120d0e"/><circle cx="930" cy="87" r="3.5" fill="#9a8d90" stroke="#120d0e" stroke-width="2"/>
+<path d="M932 36 Q932 24 946 24 L1088 24 Q1102 24 1102 36 Z" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><rect x="962" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="1006" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="1050" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/>
+<rect x="932" y="34" width="170" height="60" rx="6" fill="#7b1e2b" stroke="#120d0e" stroke-width="2.5"/><rect x="932" y="34" width="170" height="60" rx="6" fill="url(#tShade)"/>
+<rect x="936" y="38" width="162" height="5" rx="2.5" fill="#efe8e5" opacity=".18"/><g><rect x="950" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="950" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="948" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="980" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="980" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="978" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="1010" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1010" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="1021" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M1013 72 Q1021 62 1029 72Z" fill="#120d0e" opacity=".65"/><rect x="1008" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="1040" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1040" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="1051" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M1043 72 Q1051 62 1059 72Z" fill="#120d0e" opacity=".65"/><rect x="1038" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="1070" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1070" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="1081" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M1073 72 Q1081 62 1089 72Z" fill="#120d0e" opacity=".65"/><rect x="1068" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g>
+<rect x="936" y="79" width="162" height="2.5" fill="#efe8e5" opacity=".34"/><rect x="936" y="84" width="162" height="1.2" fill="#efe8e5" opacity=".22"/>
+<g transform="translate(1017.0 62)" ><circle r="0"/></g>
+<path transform="translate(1088 88) scale(.62)" d="M0 -7 L2 -2.2 L7 -2 L3 1.2 L4.4 6.2 L0 3.4 L-4.4 6.2 L-3 1.2 L-7 -2 L-2 -2.2Z" fill="#efe8e5" opacity=".75"/>
+<rect x="942" y="94" width="150" height="9" fill="#120d0e"/><rect x="999.0" y="100" width="36" height="9" rx="4" fill="#251a1d" stroke="#120d0e" stroke-width="2"/>
+<g class="wheel"><circle cx="962" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="962" y1="104" x2="962" y2="116" transform="rotate(0.0 962 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="962" y1="104" x2="962" y2="116" transform="rotate(90.0 962 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="962" cy="110" r="3" fill="#9a8d90"/><circle cx="962" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="982" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="982" y1="104" x2="982" y2="116" transform="rotate(0.0 982 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="982" y1="104" x2="982" y2="116" transform="rotate(90.0 982 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="982" cy="110" r="3" fill="#9a8d90"/><circle cx="982" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="1052" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="1052" y1="104" x2="1052" y2="116" transform="rotate(0.0 1052 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="1052" y1="104" x2="1052" y2="116" transform="rotate(90.0 1052 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="1052" cy="110" r="3" fill="#9a8d90"/><circle cx="1052" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="1072" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="1072" y1="104" x2="1072" y2="116" transform="rotate(0.0 1072 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="1072" y1="104" x2="1072" y2="116" transform="rotate(90.0 1072 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="1072" cy="110" r="3" fill="#9a8d90"/><circle cx="1072" cy="106" r="2" fill="#efe8e5"/></g></g><g class="train__car"><ellipse cx="1197.0" cy="118" rx="79.0" ry="5" fill="url(#tGlow)"/>
+<rect x="1104" y="94" width="10" height="5" fill="#120d0e"/><circle cx="1110" cy="87" r="3.5" fill="#9a8d90" stroke="#120d0e" stroke-width="2"/>
+<path d="M1112 36 Q1112 24 1126 24 L1268 24 Q1282 24 1282 36 Z" fill="#251a1d" stroke="#120d0e" stroke-width="2.5"/><rect x="1142" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="1186" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/><rect x="1230" y="19" width="16" height="6" rx="3" fill="#3a2a2e" stroke="#120d0e" stroke-width="2"/>
+<rect x="1112" y="34" width="170" height="60" rx="6" fill="#5a2f5c" stroke="#120d0e" stroke-width="2.5"/><rect x="1112" y="34" width="170" height="60" rx="6" fill="url(#tShade)"/>
+<rect x="1116" y="38" width="162" height="5" rx="2.5" fill="#efe8e5" opacity=".18"/><g><rect x="1130" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1130" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="1141" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M1133 72 Q1141 62 1149 72Z" fill="#120d0e" opacity=".65"/><rect x="1128" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="1160" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1160" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><circle cx="1171" cy="62" r="4" fill="#120d0e" opacity=".65"/><path d="M1163 72 Q1171 62 1179 72Z" fill="#120d0e" opacity=".65"/><rect x="1158" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="1190" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1190" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="1188" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="1220" y="46" width="22" height="26" rx="4" fill="#efe8e5" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1220" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="1218" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g><g><rect x="1250" y="46" width="22" height="26" rx="4" fill="#c9566f" opacity=".92" stroke="#120d0e" stroke-width="2"/><rect x="1250" y="46" width="22" height="9" rx="3" fill="#120d0e" opacity=".22"/><rect x="1248" y="44" width="26" height="30" rx="5" fill="none" stroke="#efe8e5" stroke-width="1" opacity=".3"/></g>
+<rect x="1116" y="79" width="162" height="2.5" fill="#efe8e5" opacity=".34"/><rect x="1116" y="84" width="162" height="1.2" fill="#efe8e5" opacity=".22"/>
+<g transform="translate(1197.0 62)" ><circle r="0"/></g>
+<path transform="translate(1268 88) scale(.62)" d="M0 -7 L2 -2.2 L7 -2 L3 1.2 L4.4 6.2 L0 3.4 L-4.4 6.2 L-3 1.2 L-7 -2 L-2 -2.2Z" fill="#efe8e5" opacity=".75"/>
+<rect x="1122" y="94" width="150" height="9" fill="#120d0e"/><rect x="1179.0" y="100" width="36" height="9" rx="4" fill="#251a1d" stroke="#120d0e" stroke-width="2"/>
+<g class="wheel"><circle cx="1142" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="1142" y1="104" x2="1142" y2="116" transform="rotate(0.0 1142 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="1142" y1="104" x2="1142" y2="116" transform="rotate(90.0 1142 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="1142" cy="110" r="3" fill="#9a8d90"/><circle cx="1142" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="1162" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="1162" y1="104" x2="1162" y2="116" transform="rotate(0.0 1162 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="1162" y1="104" x2="1162" y2="116" transform="rotate(90.0 1162 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="1162" cy="110" r="3" fill="#9a8d90"/><circle cx="1162" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="1232" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="1232" y1="104" x2="1232" y2="116" transform="rotate(0.0 1232 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="1232" y1="104" x2="1232" y2="116" transform="rotate(90.0 1232 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="1232" cy="110" r="3" fill="#9a8d90"/><circle cx="1232" cy="106" r="2" fill="#efe8e5"/></g><g class="wheel"><circle cx="1252" cy="110" r="9" fill="#1b1315" stroke="#9a8d90" stroke-width="2.5"/><line x1="1252" y1="104" x2="1252" y2="116" transform="rotate(0.0 1252 110)" stroke="#9a8d90" stroke-width="1.5"/><line x1="1252" y1="104" x2="1252" y2="116" transform="rotate(90.0 1252 110)" stroke="#9a8d90" stroke-width="1.5"/><circle cx="1252" cy="110" r="3" fill="#9a8d90"/><circle cx="1252" cy="106" r="2" fill="#efe8e5"/></g></g></svg>
+      </button>
+    </div>
+
+    <section class="room puzzle" id="puzzle" aria-labelledby="puzzleTitle">
+      <canvas class="room__bg" id="puzzleBg" aria-hidden="true"></canvas>
+      <div class="room__head">
+        <p class="room__label hand">room two</p>
+        <h2 id="puzzleTitle">The puzzle</h2>
+        <p>Put the Eiffel Tower back together. Each piece you place pops up something I love, and there's another picture behind it all. Drag a piece, or tap a piece and then a square.</p>
+      </div>
+      <div class="puzzle__layout">
+        <div class="puzzle__stage">
+          <p class="puzzle__status hand" id="puzzleStatus" role="status"></p>
+          <div class="frame">
+            <div class="board" id="board" role="group" aria-label="Puzzle board, three by three"></div>
+          </div>
+          <div class="traybox">
+            <p class="traybox__label hand" aria-hidden="true">the loose bits</p>
+            <div class="tray" id="tray" role="group" aria-label="Loose puzzle pieces"></div>
+          </div>
+          <div class="puzzle__tools">
+            <button class="btn btn--quiet" id="hintBtn" type="button">Hint</button>
+            <button class="btn btn--quiet" id="shuffleBtn" type="button">Shuffle</button>
+            <button class="btn btn--quiet" id="solveBtn" type="button">Solve it for me</button>
+            <button class="btn btn--quiet" id="flipAll" type="button" hidden>Show the tower again</button>
+            <button class="btn btn--quiet" id="puzzleStar" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.7 6.2 20.1l1.5-6.4L2.8 9.4l6.5-.6z" fill="currentColor"/></svg>
+              <span>Star this room</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="puzzle__done hand" id="puzzleDone" hidden>The tower is a pencil drawing and the carriage behind it is gouache. Both are places I love looking at. More rooms are opening below soon.</p>
+      <p class="room__next hand"><a class="scroll-cue" href="#piano">Scroll down. There is a piano <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </section>
+
+    <section class="room piano" id="piano" aria-labelledby="pianoTitle">
+      <div class="room__head">
+        <p class="room__label hand">a little interlude</p>
+        <h2 id="pianoTitle">The piano</h2>
+        <p>Play me something. Press the keys, drag your finger across them, or use your keyboard: the home row is the white keys and the row above is the black ones.</p>
+      </div>
+      <div class="piano__stage">
+        <div class="piano__body">
+          <div class="piano__lid" aria-hidden="true">
+            <div class="piano__sheet">
+              <p class="hand">play me something</p>
+              <svg viewBox="0 0 200 60" aria-hidden="true"><g stroke="#3a2e31" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M6 14h188M6 22h188M6 30h188M6 38h188M6 46h188"/><path d="M52 40V14M92 30V8M132 22V4M166 36V12"/></g><g fill="#3a2e31"><ellipse cx="46" cy="41" rx="7" ry="5" transform="rotate(-20 46 41)"/><ellipse cx="86" cy="31" rx="7" ry="5" transform="rotate(-20 86 31)"/><ellipse cx="126" cy="23" rx="7" ry="5" transform="rotate(-20 126 23)"/><ellipse cx="160" cy="37" rx="7" ry="5" transform="rotate(-20 160 37)"/></g></svg>
+            </div>
+          </div>
+          <div class="piano__felt" aria-hidden="true"></div>
+          <div class="keys" id="keys" role="group" aria-label="Piano keys"></div>
+        </div>
+        <p class="piano__status hand" id="pianoStatus" role="status"></p>
+        <div class="piano__tools">
+          <button class="btn btn--quiet" id="pianoHear" type="button">Hear one first</button>
+          <button class="btn btn--quiet" id="pianoStar" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.7 6.2 20.1l1.5-6.4L2.8 9.4l6.5-.6z" fill="currentColor"/></svg>
+            <span>Star this room</span>
+          </button>
+        </div>
+      </div>
+      <p class="room__next hand"><a class="scroll-cue" href="#sketch">Scroll down. My sketchbook is next <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </section>
+
+    <section class="room sketch" id="sketch" aria-labelledby="sketchTitle">
+      <div class="gallery" aria-hidden="true">
+        <div class="gallery__cornice"></div>
+        <div class="gallery__spot"></div>
+        <figure class="frame-art frame-art--l"><div class="frame-art__f"><img src="assets/art/landscape.jpg" alt="" width="1144" height="1500" loading="lazy" decoding="async"></div><figcaption>A garden by the sea</figcaption></figure>
+        <figure class="frame-art frame-art--r"><div class="frame-art__f"><img src="assets/art/night-harbour.jpg" alt="" width="1500" height="1293" loading="lazy" decoding="async"></div><figcaption>Night harbour</figcaption></figure>
+      </div>
+      <div class="room__head">
+        <p class="room__label hand">room three</p>
+        <h2 id="sketchTitle">The sketchbook</h2>
+        <p>Everything in here is mine. Turn the pages, or tap a drawing to look closer.</p>
+        <p class="plaque"><span>Gallery three</span> Sketchbook, Andreea-Patricia. Various media on paper. Please touch.</p>
+      </div>
+      <div class="desk">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+          <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter>
+          <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6247"/><stop offset="1" stop-color="#5b3b2b"/></linearGradient>
+          <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7cdcf"/><stop offset=".45" stop-color="#9a8d90"/><stop offset="1" stop-color="#5d5256"/></linearGradient>
+          <linearGradient id="gEraser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e58aa0"/><stop offset="1" stop-color="#a8344a"/></linearGradient>
+          <linearGradient id="gTopFacet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f8d"/><stop offset="1" stop-color="#6b3a6e"/></linearGradient>
+          <linearGradient id="gLowFacet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f2a52"/><stop offset="1" stop-color="#2f1a31"/></linearGradient>
+        </defs></svg>
+        <button class="prop prop--pencil" id="propPencil" type="button" aria-label="A pencil. Tap it.">
+          <svg viewBox="0 0 270 36" aria-hidden="true" focusable="false">
+            <path d="M6 18L42 6V30Z" fill="url(#gWood)" stroke="#120d0e" stroke-width="2"/><path d="M12 18l28-9M12 18l28 9M20 18L40 14M20 18L40 22" stroke="#3a2418" stroke-width=".9" opacity=".7"/>
+            <path d="M6 18L18 14V22Z" fill="#251a1d" stroke="#120d0e" stroke-width="1.5"/>
+            <rect x="42" y="6" width="150" height="12" fill="url(#gTopFacet)" stroke="#120d0e" stroke-width="2"/><rect x="42" y="18" width="150" height="12" fill="url(#gLowFacet)" stroke="#120d0e" stroke-width="2"/>
+            <rect x="42" y="8" width="150" height="2" fill="#efe8e5" opacity=".28"/><text x="64" y="24" font-family="Andreea Hand, Georgia, serif" font-size="11" fill="#efe8e5" opacity=".75">A-P  no. 2</text>
+            <rect x="192" y="5" width="26" height="26" fill="url(#gMetal)" stroke="#120d0e" stroke-width="2"/><path d="M198 5v26M204 5v26M210 5v26" stroke="#120d0e" stroke-width="1" opacity=".5"/>
+            <path d="M218 6h18q8 0 8 12t-8 12h-18Z" fill="url(#gEraser)" stroke="#120d0e" stroke-width="2"/><path d="M222 9h14" stroke="#efe8e5" stroke-width="2" opacity=".35"/>
+          </svg>
+        </button>
+        <svg class="desk__shavings" viewBox="0 0 120 50" aria-hidden="true" focusable="false"><g fill="#8a6247" stroke="#3a2418" stroke-width="1.2"><path d="M10 30c4-14 24-14 26-2 2 10-12 12-14 4 0-6 8-7 9-2"/><path d="M52 14c6-10 22-8 22 2s-14 10-14 4c0-5 7-4 8 0" /><path d="M78 36c4-10 24-12 28-2 3 8-10 12-14 6" /></g></svg>
+        <button class="prop prop--sharp" id="propSharp" type="button" aria-label="A pencil sharpener. Tap it.">
+          <svg viewBox="0 0 64 44" aria-hidden="true" focusable="false"><rect x="3" y="6" width="58" height="34" rx="7" fill="url(#gMetal)" stroke="#120d0e" stroke-width="2.5"/><rect x="3" y="6" width="58" height="10" rx="5" fill="#efe8e5" opacity=".3"/><circle cx="20" cy="24" r="8" fill="#120d0e"/><circle cx="20" cy="24" r="4.5" fill="#251a1d"/><rect x="34" y="18" width="20" height="12" rx="2" fill="#120d0e" opacity=".55"/><circle cx="44" cy="24" r="2.4" fill="#d7cdcf" stroke="#120d0e" stroke-width="1"/></svg>
+        </button>
+        <button class="prop prop--rubber" id="propRubber" type="button" aria-label="A rubber. Drag it across the doodles to rub them out, or tap it.">
+          <svg viewBox="0 0 84 46" aria-hidden="true" focusable="false"><path d="M6 8h72q4 0 4 4v22q0 4-4 4H6q-4 0-4-4V12q0-4 4-4Z" fill="#efe8e5" stroke="#120d0e" stroke-width="2.5"/><path d="M6 8h34v30H6q-4 0-4-4V12q0-4 4-4Z" fill="#5a2f5c" stroke="#120d0e" stroke-width="2.5"/><path d="M8 12h28" stroke="#efe8e5" opacity=".3" stroke-width="2"/><text x="14" y="28" font-family="Andreea Hand, Georgia, serif" font-size="10" fill="#efe8e5">rub</text><path d="M60 8q6 10 18 8" fill="none" stroke="#9a8d90" stroke-width="1.2" opacity=".6"/><path d="M48 40l8-3 4 3" stroke="#9a8d90" stroke-width="1.2" fill="none" opacity=".6"/></svg>
+        </button>
+        <svg class="desk__clip" viewBox="0 0 30 70" aria-hidden="true" focusable="false"><path d="M9 52V14a8 8 0 0 1 16 0v40a11 11 0 0 1-22 0V20" fill="none" stroke="url(#gMetal)" stroke-width="3.2" stroke-linecap="round"/></svg>
+        <p class="scrawl hand" id="scrawl" aria-hidden="true">psst. hi.</p>
+        <div class="pals" id="pals"></div>
+        <div class="book" id="book" role="group" aria-roledescription="sketchbook" aria-label="Sketchbook"></div>
+        <p class="sketch__status" id="bookStatus" role="status"></p>
+        <div class="sketch__tools">
+          <button class="btn btn--quiet" id="prevPage" type="button">Turn back</button>
+          <span class="sketch__count hand" id="pageCount" aria-hidden="true"></span>
+          <button class="btn btn--quiet" id="nextPage" type="button">Open the sketchbook</button>
+        </div>
+        <p class="secrets hand">secrets found <span id="secretCount">0</span> of <span id="secretTotal">16</span></p>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Drawing, full size">
+      <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <img id="lightboxImg" alt="" width="1000" height="1000">
+      <p class="lightbox__cap hand" id="lightboxCap"></p>
+    </dialog>
+  </main>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+    <div class="tabs" id="panelTabs" role="tablist" aria-label="More about this"></div>
+    <div class="panel__card">
+      <button class="panel__close" id="panelClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="panel__head">
+        <div class="panel__orb" id="panelOrb" aria-hidden="true"></div>
+        <div>
+          <p class="panel__note hand" id="panelNote"></p>
+          <h2 class="panel__title" id="panelTitle"></h2>
+        </div>
+      </div>
+      <div class="panel__view" id="panelView" role="tabpanel" tabindex="0"></div>
+      <button class="btn btn--quiet panel__star" id="panelStar" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.8l2.7 6 6.5.6-4.9 4.3 1.5 6.4L12 16.7 6.2 20.1l1.5-6.4L2.8 9.4l6.5-.6z" fill="currentColor"/></svg>
+        <span id="panelStarLabel">Star this</span>
+      </button>
+    </div>
+  </aside>
+
+  <script src="js/stars.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/starfield.js"></script>
+  <script src="js/brain.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/train.js"></script>
+  <script src="js/puzzlebg.js"></script>
+  <script src="js/piano.js"></script>
+  <script src="js/doodles.js"></script>
+  <script src="js/sketchbook.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+/* Shared by every room below the galaxy */
+.room {
+  position: relative;
+  padding: var(--space-5) clamp(1rem, 4vw, 3rem) calc(var(--space-5) + 1rem);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,
+      rgb(123 30 43 / 0.12) 0%, rgb(123 30 43 / 0.08) 30%, rgb(123 30 43 / 0.03) 60%, rgb(123 30 43 / 0) 85%),
+    var(--ink);
+}
+.room__head { max-width: 44rem; margin: 0 auto var(--space-4); text-align: center; }
+.room__label { color: var(--ember); margin: 0 0 0.3rem; font-size: 1.5rem; }
+.room__head h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: var(--space-2); }
+.room__head p:last-child { color: var(--ash); margin-bottom: 0; }
+
+.scroll-cue {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  color: var(--bone); text-decoration: none;
+  padding: 0.3rem 0.6rem;
+}
+.scroll-cue svg { animation: bob 2.6s ease-in-out infinite; }
+.scroll-cue:hover { color: var(--ember); }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ---------- Puzzle ---------- */
+.puzzle {
+  --front: url("../assets/puzzle/eiffel.jpg");
+  --back: url("../assets/puzzle/train.jpg");
+  --m: 0.24; /* how far a tab may stick out, as a fraction of one square */
+}
+.puzzle__layout { display: grid; grid-template-columns: minmax(0, 56rem); justify-content: center; }
+.puzzle__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 23rem);
+  grid-template-areas: "status status" "board tray" "tools tools";
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+  justify-content: center;
+}
+.puzzle__status { grid-area: status; min-height: 3.2em; margin: 0; color: var(--ash); text-align: center; }
+.puzzle__tools { grid-area: tools; }
+
+/* the wooden tray the picture is built on */
+.frame {
+  grid-area: board;
+  position: relative;
+  padding: 1.6rem;
+  border-radius: 0.9rem 1.2rem 0.8rem 1.1rem;
+  background:
+    repeating-linear-gradient(97deg, rgb(255 255 255 / 0) 0 7px, rgb(255 255 255 / 0.025) 7px 8px, rgb(0 0 0 / 0) 8px 19px, rgb(0 0 0 / 0.07) 19px 20px),
+    linear-gradient(160deg, #6a4635, var(--walnut) 55%, #4a2f22);
+  box-shadow: 0 18px 34px rgb(40 12 14 / 0.55), inset 0 0 0 2px rgb(18 13 14 / 0.35), inset 0 2px 0 rgb(239 232 229 / 0.12);
+  transform: rotate(-0.6deg);
+}
+.frame::before, .frame::after {
+  content: ""; position: absolute; width: 4.2rem; height: 1.3rem;
+  background: rgb(239 232 229 / 0.38);
+  box-shadow: 0 2px 4px rgb(40 12 14 / 0.35);
+}
+.frame::before { top: -0.45rem; left: -0.9rem; transform: rotate(-38deg); }
+.frame::after { bottom: -0.45rem; right: -0.9rem; transform: rotate(-38deg); }
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 100%;
+  aspect-ratio: 0.72;
+  container-type: inline-size;
+  background: #181213;
+  box-shadow: inset 0 3px 8px rgb(18 13 14 / 0.8), 0 0 0 1px rgb(239 232 229 / 0.14);
+}
+.board::before { /* a faint ghost of the picture so you know what you're building */
+  content: ""; position: absolute; inset: 0;
+  background: var(--front) center / 100% 100% no-repeat;
+  filter: grayscale(1); opacity: 0.12;
+}
+.board__guide { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.board__guide path { stroke: rgb(239 232 229 / 0.3); stroke-width: 1.5; stroke-linecap: round; }
+.slot {
+  --cw: 33.3333cqw;
+  --ch: calc(var(--cw) / 0.72);
+  position: relative;
+  padding: 0; border: 0; background: none; color: inherit;
+  overflow: visible;
+}
+.slot:disabled { cursor: default; }
+.ghost { /* the shape of the piece that belongs here, shown only when it helps */
+  position: absolute;
+  left: calc(var(--cw) * var(--m) * -1); top: calc(var(--ch) * var(--m) * -1);
+  width: calc(var(--cw) * (1 + 2 * var(--m))); height: calc(var(--ch) * (1 + 2 * var(--m)));
+  background: rgb(201 86 111 / 0.5);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+.slot:disabled .ghost { display: none; }
+.puzzle.has-selection .slot:not(:disabled) .ghost { opacity: 0.14; }
+.slot:not(:disabled):hover .ghost, .slot.is-near .ghost { opacity: 0.55; }
+.slot.is-hint .ghost { animation: hint 0.7s ease-in-out 3 alternate; }
+@keyframes hint { from { opacity: 0.1; } to { opacity: 0.85; } }
+.slot.is-wrong { animation: shake 0.45s var(--ease); }
+@keyframes shake { 20% { transform: translateX(-6px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
+
+.traybox { grid-area: tray; }
+.traybox__label { margin: 0 0 0.2rem 0.3rem; color: var(--ember); font-size: 1.4rem; transform: rotate(-2deg); transform-origin: left; }
+.tray {
+  container-type: inline-size;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.2rem 0;
+  align-content: start; justify-items: center;
+  min-height: 7.5rem;
+}
+.tray:empty::after { content: "All the pieces are home."; grid-column: 1 / -1; font-family: var(--hand); font-size: 1.4rem; color: var(--ash); text-align: center; padding: var(--space-3) 0; }
+
+/* a piece: a bigger box than its square, cut to a jigsaw shape with clip-path */
+.piece {
+  --cw: 22cqw; /* in the tray a piece is a third of the tray wide, tabs included */
+  --ch: calc(var(--cw) / 0.72);
+  position: relative;
+  width: calc(var(--cw) * (1 + 2 * var(--m)));
+  height: calc(var(--ch) * (1 + 2 * var(--m)));
+  perspective: 800px;
+  touch-action: none;
+  cursor: grab;
+  rotate: var(--tilt, 0deg);
+  transition: transform 0.3s var(--ease), rotate 0.3s var(--ease);
+  filter: drop-shadow(0 3px 3px rgb(40 12 14 / 0.75));
+}
+.piece:hover { transform: translateY(-3px); }
+.piece.is-selected { transform: translateY(-7px) scale(1.1); rotate: 0deg; filter: drop-shadow(0 0 5px var(--ember)) drop-shadow(0 10px 8px rgb(96 14 34 / 0.7)); }
+.piece.is-drag { z-index: 80; cursor: grabbing; transition: none; rotate: 0deg; filter: drop-shadow(0 16px 12px rgb(96 14 34 / 0.8)); }
+.slot .piece {
+  --cw: 33.3333cqw;
+  position: absolute;
+  left: calc(var(--cw) * var(--m) * -1); top: calc(var(--ch) * var(--m) * -1);
+  rotate: 0deg; cursor: default; pointer-events: none;
+  filter: drop-shadow(0 0 0.7px rgb(18 13 14 / 0.9));
+}
+.slot .piece:hover { transform: none; }
+.slot .piece.just-placed { animation: snap 0.6s var(--ease); z-index: 3; }
+@keyframes snap { 0% { transform: scale(1.14) rotate(-4deg); } 55% { transform: scale(0.97); } 100% { transform: none; } }
+.piece__in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.85s var(--ease); }
+.piece.is-flipped .piece__in { transform: rotateY(180deg); }
+.piece__face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background-repeat: no-repeat;
+  background-size: calc(var(--cw) * 3) calc(var(--ch) * 3);
+  background-position:
+    calc((var(--m) - var(--col)) * var(--cw))
+    calc((var(--m) - var(--row)) * var(--ch));
+}
+.piece__front { background-image: var(--front); }
+.piece__back { background-image: var(--back); transform: rotateY(180deg); }
+
+.puzzle__tools { display: flex; flex-wrap: wrap; gap: var(--space-1); justify-content: center; margin-top: var(--space-2); }
+.puzzle__tools .btn { min-height: 2.75rem; padding-block: 0.5rem; }
+.puzzle__tools [hidden] { display: none; }
+
+/* a paper slip that pops up over a piece when it lands */
+.slip {
+  position: absolute; z-index: 60;
+  width: 13.5rem; padding: 0.8rem 1rem 0.9rem;
+  background: var(--bone); color: var(--ink);
+  border-radius: 0.3rem;
+  box-shadow: 0 10px 18px rgb(40 12 14 / 0.6);
+  font-size: 1rem; line-height: 1.4;
+  rotate: var(--r, -2deg);
+  pointer-events: none;
+  animation: slip 4.6s var(--ease) both;
+}
+.slip::before { content: ""; position: absolute; top: -0.55rem; left: 50%; width: 3.2rem; height: 1rem; margin-left: -1.6rem; background: rgb(154 141 144 / 0.6); transform: rotate(-3deg); }
+.slip__n { display: block; color: var(--blood); font-size: 1.15rem; line-height: 1; margin-bottom: 0.2rem; }
+@keyframes slip {
+  0% { opacity: 0; transform: translateY(14px) scale(0.85); }
+  10% { opacity: 1; transform: none; }
+  82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+.puzzle__done {
+  max-width: 34rem; margin: var(--space-4) auto 0;
+  padding: var(--space-3);
+  border-radius: 1rem;
+  background: rgb(168 52 74 / 0.12);
+  text-align: center; font-size: 1.5rem;
+  animation: pin 0.8s var(--ease) both;
+}
+.puzzle__done[hidden] { display: none; }
+
+/* little stars that pop when a piece lands */
+.pop { position: fixed; z-index: 90; width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: none; color: var(--bone); animation: starpop 0.9s var(--ease) forwards; }
+.pop:nth-child(3n) { color: var(--ember); }
+@keyframes starpop { from { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(160deg); } }
+
+@media (max-width: 960px) {
+  .puzzle__stage { grid-template-columns: minmax(0, 27rem); grid-template-areas: "status" "board" "tray" "tools"; justify-content: center; }
+  .tray { max-width: 24rem; margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .pop { display: none; } }
+
+/* ---------- The train passing between rooms ---------- */
+.train-strip {
+  position: relative; height: 12.5rem; overflow: hidden;
+  background: linear-gradient(to bottom, var(--ink) 0%, rgb(27 19 21 / 0.9) 45%, rgb(36 20 26 / 0.95) 80%, var(--ink) 100%);
+  border-block: 1px solid rgb(239 232 229 / 0.05);
+}
+.train-strip__stars { position: absolute; inset: 0 0 50% 0; background-image: radial-gradient(1px 1px at 12% 30%, #efe8e5 50%, transparent 52%), radial-gradient(1px 1px at 38% 62%, #efe8e5 50%, transparent 52%), radial-gradient(1.5px 1.5px at 64% 22%, #efe8e5 50%, transparent 52%), radial-gradient(1px 1px at 83% 55%, #efe8e5 50%, transparent 52%), radial-gradient(1px 1px at 92% 18%, #efe8e5 50%, transparent 52%); opacity: 0.7; }
+.train-strip__ground { position: absolute; left: 0; right: 0; bottom: 0; height: 2.6rem; background: #0b0809; }
+.train-strip__rail { position: absolute; left: 0; right: 0; bottom: 1.55rem; height: 3px; background: var(--ash); opacity: 0.8; }
+.train-strip__sleepers { position: absolute; left: 0; right: 0; bottom: 0.7rem; height: 0.7rem; background: repeating-linear-gradient(90deg, var(--walnut) 0 10px, transparent 10px 34px); opacity: 0.75; }
+.train {
+  position: absolute; left: 0; bottom: 1.58rem;
+  width: 78rem; height: 6.4rem;
+  transform: translateX(100vw);
+  cursor: pointer; border: 0; padding: 0; background: none; display: block;
+}
+.train svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.train.is-running { animation: pass var(--dur, 9s) linear forwards; }
+.train.is-parked { transform: translateX(calc(50vw - 50%)); }
+@keyframes pass { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+.train__car { animation: rattle 0.32s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.train__car:nth-of-type(2n) { animation-delay: -0.11s; }
+.train__car:nth-of-type(3n) { animation-delay: -0.2s; }
+@keyframes rattle { from { transform: translateY(0); } to { transform: translateY(-1.4px); } }
+.wheel { transform-box: fill-box; transform-origin: center; animation: spin 0.5s linear infinite; }
+.train:not(.is-running) .wheel, .train:not(.is-running) .rod, .train:not(.is-running) .train__car { animation-play-state: paused; }
+@keyframes spin { to { transform: rotate(-360deg); } }
+.rod { animation: rod 0.5s linear infinite; }
+@keyframes rod { 0% { transform: translate(7px, 0); } 25% { transform: translate(0, 7px); } 50% { transform: translate(-7px, 0); } 75% { transform: translate(0, -7px); } 100% { transform: translate(7px, 0); } }
+.train__smoke circle { fill: var(--ash); opacity: 0; transform-box: fill-box; transform-origin: center; animation: puff 2s ease-out infinite; }
+.train__smoke circle:nth-child(2) { animation-delay: 0.65s; }
+.train__smoke circle:nth-child(3) { animation-delay: 1.3s; }
+@keyframes puff { 0% { opacity: 0.55; transform: translate(0, 0) scale(0.4); } 100% { opacity: 0; transform: translate(46px, -38px) scale(1.6); } }
+.train__smoke .big { fill: var(--bone); animation: puffbig 1.9s ease-out forwards; }
+.train__smoke .big.dark { fill: var(--ash); }
+@keyframes puffbig { 0% { opacity: 0.8; transform: translate(0, 0) scale(0.3); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+.train-strip__hint { position: absolute; left: 50%; top: 0.8rem; translate: -50% 0; margin: 0; color: var(--ash); font-size: 1.3rem; opacity: 0; transition: opacity 0.6s var(--ease); pointer-events: none; }
+.train-strip.is-idle .train-strip__hint { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .train__car, .train__smoke circle, .wheel, .rod { animation: none; } }
+
+/* interactive background of the puzzle room */
+.room__bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.puzzle > .room__head, .puzzle > .puzzle__layout, .puzzle > .puzzle__done { position: relative; z-index: 1; }
+
+.train-strip__scene { position: absolute; left: 0; bottom: 2.4rem; width: 100%; height: 6rem; }
+.train__car2 { display: none; }

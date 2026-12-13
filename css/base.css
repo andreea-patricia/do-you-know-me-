@@ -1,0 +1,115 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--ember); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--bone); }
+
+:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.skip {
+  position: fixed;
+  left: var(--space-2);
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--bone);
+  color: var(--ink);
+  border-radius: 999px;
+  transition: top 0.2s var(--ease);
+}
+.skip:focus { top: var(--space-2); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hand { font-family: var(--hand); font-size: 1.45rem; line-height: 1.25; letter-spacing: 0.01em; }
+/* the marker strokes get thin when small, so we fatten them a touch */
+.hand, .planet__label, .entry__line { -webkit-text-stroke: 0.045em currentColor; paint-order: stroke fill; }
+
+/* Highlights stick out past the text */
+mark {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%, transparent 52%,
+    rgb(168 52 74 / 0.18) 54%, rgb(168 52 74 / 0.42) 70%, rgb(168 52 74 / 0.5) 100%
+  );
+  color: inherit;
+  padding: 0 0.3em;
+  margin: 0 -0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Quote marks hang outside the text */
+.quote {
+  position: relative;
+  margin: 0;
+  hanging-punctuation: first;
+}
+.quote::before {
+  content: "\201C";
+  position: absolute;
+  left: -0.55em;
+  color: var(--ember);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.35s var(--ease), background-color 0.35s var(--ease), color 0.35s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--oxblood); color: var(--bone); box-shadow: var(--shadow-red); }
+.btn--primary:hover { background: var(--blood); color: var(--bone); }
+.btn--quiet { background: transparent; color: var(--bone); border-color: rgb(239 232 229 / 0.35); }
+.btn--quiet:hover { border-color: var(--bone); color: var(--bone); }
+.btn .hint { color: var(--ash); font-size: 0.85em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

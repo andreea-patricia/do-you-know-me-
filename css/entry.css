@@ -1,0 +1,118 @@
+/* Header (shared by all rooms) */
+.top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: var(--header-h);
+  padding: 0 clamp(1rem, 3vw, 2rem);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease) 0.4s;
+}
+.top > * { pointer-events: auto; }
+body:not(.is-entry) .top { opacity: 1; }
+.top__mark { color: var(--bone); text-decoration: none; font-size: 1.6rem; white-space: nowrap; }
+.top__tools { display: flex; gap: 0.5rem; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgb(239 232 229 / 0.28);
+  background: rgb(18 13 14 / 0.55);
+  color: var(--bone);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.chip:hover { border-color: var(--bone); color: var(--bone); }
+.chip[aria-pressed="true"] { background: var(--oxblood); border-color: var(--blood); }
+.chip .wave { opacity: 0.35; }
+.chip[aria-pressed="true"] .wave { opacity: 1; }
+
+/* Starfield canvases */
+.starfield { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Entry */
+.entry {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  height: 100svh;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 46%,
+      rgb(123 30 43 / 0.34) 0%, rgb(123 30 43 / 0.26) 18%, rgb(123 30 43 / 0.15) 38%,
+      rgb(123 30 43 / 0.06) 58%, rgb(123 30 43 / 0) 78%),
+    var(--ink);
+  transition: opacity 1.1s var(--ease), visibility 0s linear 1.1s;
+}
+.entry__fade { position: absolute; inset: 0; }
+body:not(.is-entry) .entry { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.entry__center {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  text-align: center;
+}
+.entry__line {
+  font-family: var(--hand);
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  line-height: 1.1;
+  min-height: 1.2em;
+  letter-spacing: 0.01em;
+  text-shadow: 0 6px 30px rgb(123 30 43 / 0.55);
+}
+.entry__caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.85em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--ember);
+  animation: caret 1.1s steps(1) infinite;
+}
+.entry.is-typed .entry__caret { animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+.entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.entry.is-typed .entry__actions,
+.entry.is-static .entry__actions { opacity: 1; transform: none; }
+.entry__note { color: var(--ash); margin: 0; opacity: 0; transition: opacity 1.2s var(--ease) 0.5s; }
+.entry.is-typed .entry__note, .entry.is-static .entry__note { opacity: 1; }
+
+/* the quiet option is always reachable immediately by keyboard and visible after a beat */
+@media (prefers-reduced-motion: reduce) {
+  .entry__actions, .entry__note { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .top { padding-inline: 0.75rem; }
+  .top__tools { gap: 0.35rem; }
+  .chip { min-width: 2.75rem; min-height: 2.75rem; justify-content: center; padding-inline: 0.7rem; }
+  #soundLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
